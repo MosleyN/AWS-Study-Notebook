@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SOA-C03">
+<meta name="theme-color" id="tcm" content="#0b0f1c">
+<title>AWS SOA-C03 · Master Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --or:#FF9900;--or-d:#ff990020;
+  --bg:#0b0f1c;--s1:#111827;--s2:#1b2337;--s3:#243048;--s4:#2e3c58;
+  --bd:#ffffff0f;--bd2:#ffffff18;--bd3:#ffffff26;
+  --tx:#eef2f8;--tx2:#8898b4;--tx3:#3d5070;
+  --d1:#3b82f6;--d2:#14b8a6;--d3:#f59e0b;--d4:#ef4444;--d5:#6366f1;--d6:#22c55e;
+  --g:#22c55e;--gb:#22c55e1a;--r:#ef4444;--rb:#ef44441a;--a:#f59e0b;--ab:#f59e0b1a;--b:#3b82f6;--bb:#3b82f61a;
+  --rr:14px;--rs:9px;
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
+  --th:62px;
+  font-family:'Inter',sans-serif;
+}
+.lm{
+  --bg:#f5f7fa;--s1:#ffffff;--s2:#eef2f8;--s3:#e2e8f4;--s4:#d5dded;
+  --bd:#0000000c;--bd2:#00000014;--bd3:#0000002a;
+  --tx:#0d1526;--tx2:#4a5e7a;--tx3:#8fa3bf;
+  --or-d:#ff990018;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--tx)}
+#app{display:flex;flex-direction:column;height:100dvh}
+/* screens */
+.scr{display:none;flex-direction:column;flex:1;overflow:hidden}
+.scr.on{display:flex;animation:fu .2s ease}
+@keyframes fu{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.scrl{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(var(--th) + var(--sb) + 18px)}
+/* tab bar */
+#tbar{position:fixed;bottom:0;left:0;right:0;height:calc(var(--th) + var(--sb));background:rgba(11,15,28,.93);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid var(--bd2);display:flex;align-items:flex-start;padding-top:7px;padding-bottom:var(--sb);z-index:100}
+.lm #tbar{background:rgba(245,247,250,.93)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:5px 0;opacity:.4;transition:opacity .14s}
+.tab.on{opacity:1}
+.ti{font-size:21px;line-height:1;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.tab.on .ti{transform:scale(1.14)}
+.tl{font-size:9px;font-weight:600;color:var(--tx2);letter-spacing:.04em}
+.tab.on .tl{color:var(--or)}
+/* screen header */
+.shd{padding:calc(var(--st) + 18px) 18px 14px;border-bottom:1px solid var(--bd)}
+.shd h1{font-size:25px;font-weight:800}
+.shd p{font-size:12px;color:var(--tx2);margin-top:3px}
+/* cards */
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--rr);padding:15px}
+.card2{background:var(--s2);border:1px solid var(--bd2);border-radius:var(--rr);padding:15px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:100px;font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:transform .1s,opacity .1s}
+.btn:active{transform:scale(.96)}
+.bp{background:var(--or);color:#0a0f1c}
+.bs{background:var(--s2);color:var(--tx);border:1px solid var(--bd2)}
+.bg{background:transparent;color:var(--tx2);border:1px solid var(--bd2)}
+.bsm{padding:7px 14px;font-size:12px}
+.bbl{width:100%}
+/* badge */
+.bdg{display:inline-flex;align-items:center;padding:3px 9px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+/* progress */
+.pb{height:5px;border-radius:100px;background:var(--s3);overflow:hidden}
+.pbf{height:100%;border-radius:100px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+/* tip box */
+.tip{border-radius:var(--rs);padding:12px 14px;border-left:3px solid;margin:10px 0}
+.tip.t{background:var(--ab);border-color:var(--a)}
+.tip.w{background:var(--rb);border-color:var(--r)}
+.tip.p{background:var(--gb);border-color:var(--g)}
+.tip-lbl{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.tip.t .tip-lbl{color:var(--a)}
+.tip.w .tip-lbl{color:var(--r)}
+.tip.p .tip-lbl{color:var(--g)}
+.tip-txt{font-size:13px;line-height:1.6}
+/* overlay + sheet */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;display:none}
+.ov.on{display:block;animation:fi .18s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.sht{position:fixed;bottom:0;left:0;right:0;z-index:201;background:var(--s1);border-radius:22px 22px 0 0;max-height:92dvh;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .3s cubic-bezier(.32,0,.67,0);padding-bottom:var(--sb)}
+.sht.on{transform:none;transition-timing-function:cubic-bezier(.33,1,.68,1)}
+.shdl{width:34px;height:4px;background:var(--bd3);border-radius:2px;margin:11px auto 0;flex-shrink:0}
+.shdr{padding:13px 18px 0;flex-shrink:0}
+.shscrl{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 18px 30px}
+.shcl{width:30px;height:30px;border-radius:50%;background:var(--s2);border:none;color:var(--tx2);font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+/* divider */
+.dv{height:1px;background:var(--bd)}
+/* sec title */
+.stl{font-size:16px;font-weight:700;padding:15px 18px 9px}
+/* install banner */
+#ib{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--or);color:#0a0f1c;padding:calc(var(--st)+9px) 14px 11px;font-size:12px;font-weight:600;display:none;align-items:center;gap:9px}
+#ib button{background:none;border:none;color:#0a0f1c;font-size:18px;cursor:pointer;margin-left:auto}
+
+/* ═══ HOME ════════════════════════════════════════════ */
+.hero{padding:calc(var(--st)+22px) 18px 22px;background:linear-gradient(160deg,var(--s3) 0%,var(--bg) 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-40px;width:220px;height:220px;background:radial-gradient(circle,var(--or-d),transparent 70%);pointer-events:none}
+.hero-ey{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--or);text-transform:uppercase;margin-bottom:6px}
+.hero-h{font-size:31px;font-weight:800;line-height:1.08;margin-bottom:5px}
+.hero-s{font-size:13px;color:var(--tx2);margin-bottom:15px}
+.hero-pills{display:flex;gap:7px;flex-wrap:wrap}
+.hero-pill{background:#ffffff0d;border:1px solid var(--bd);border-radius:100px;padding:4px 11px;font-size:11px;font-weight:500;color:var(--tx2)}
+.srow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:13px 16px 0}
+.sc{background:var(--s1);border:1px solid var(--bd);border-radius:var(--rs);padding:12px 8px;text-align:center}
+.sv{font-size:21px;font-weight:800;color:var(--or);line-height:1;margin-bottom:3px}
+.sl{font-size:9px;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em}
+.qg{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:13px 16px 0}
+.qc{border-radius:var(--rr);padding:17px 14px;display:flex;flex-direction:column;gap:6px;cursor:pointer;border:1px solid var(--bd);background:var(--s1);transition:transform .1s}
+.qc:active{transform:scale(.97)}
+.qi{font-size:26px}
+.ql{font-size:13px;font-weight:700}
+.dbr{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.dbd{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.dbn{font-size:12px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbp{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx2);width:29px;text-align:right;flex-shrink:0}
+.tip-row{background:var(--s1);border:1px solid var(--bd);border-radius:var(--rs);padding:12px 14px;margin-bottom:7px;font-size:13px;line-height:1.6;color:var(--tx2)}
+
+/* ═══ STUDY ════════════════════════════════════════════ */
+.dmc{border-radius:var(--rr);overflow:hidden;cursor:pointer;transition:transform .1s;margin-bottom:10px}
+.dmc:active{transform:scale(.98)}
+.dmg{padding:16px}
+.dmn{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:3px}
+.dmt{font-size:16px;font-weight:700;color:#fff;margin-bottom:3px;line-height:1.25}
+.dms{font-size:11px;color:rgba(255,255,255,.6);margin-bottom:11px}
+.dmf{display:flex;align-items:center;justify-content:space-between}
+.dmtc{font-size:11px;font-weight:600;color:rgba(255,255,255,.65)}
+.trow{display:flex;align-items:flex-start;gap:10px;padding:13px 0;border-bottom:1px solid var(--bd);cursor:pointer}
+.trow:last-child{border-bottom:none}
+.tacc{width:3px;height:38px;border-radius:2px;flex-shrink:0;margin-top:1px}
+.tnm{font-size:14px;font-weight:600;flex:1;line-height:1.3}
+.tpv{font-size:12px;color:var(--tx2);margin-top:2px}
+/* chapter reading */
+.ch-intro{font-size:14px;color:var(--tx2);line-height:1.7;margin-bottom:16px;font-style:italic}
+.ch-shd{font-size:16px;font-weight:700;margin:20px 0 8px}
+.ch-body{font-size:14px;line-height:1.8;white-space:pre-line;margin-bottom:8px}
+.bullet-r{display:flex;gap:9px;margin-bottom:9px;align-items:flex-start}
+.bullet-d{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:8px}
+.bullet-t{font-size:14px;line-height:1.65;flex:1}
+.notes-ta{width:100%;min-height:110px;background:var(--s2);border:1px solid var(--bd2);border-radius:var(--rs);padding:11px 13px;font-family:'Inter',sans-serif;font-size:14px;color:var(--tx);resize:none;outline:none;-webkit-appearance:none}
+.notes-ta::placeholder{color:var(--tx3)}
+
+/* ═══ FLASHCARDS ════════════════════════════════════════ */
+.frow{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.frow::-webkit-scrollbar{display:none}
+.pill{flex-shrink:0;padding:6px 13px;border-radius:100px;border:1.5px solid var(--bd2);font-size:12px;font-weight:600;color:var(--tx2);cursor:pointer;transition:all .12s}
+.pill.on{border-color:var(--or);background:var(--or-d);color:var(--or)}
+.fsg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.fsc{background:var(--s1);border:1px solid var(--bd);border-radius:var(--rs);padding:11px 8px;text-align:center}
+.fsv{font-size:20px;font-weight:800;line-height:1;margin-bottom:2px}
+.fsl{font-size:9px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em}
+.fci{background:var(--s1);border:1px solid var(--bd);border-radius:var(--rs);padding:13px;display:flex;align-items:flex-start;gap:9px;cursor:pointer;transition:transform .1s}
+.fci:active{transform:scale(.98)}
+.fca{width:3px;border-radius:2px;align-self:stretch;flex-shrink:0;min-height:34px}
+.fct{font-size:13px;font-weight:600;flex:1;line-height:1.4}
+.fcd{font-size:11px;color:var(--tx2);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* drill */
+#dscr{position:fixed;inset:0;z-index:400;background:var(--bg);display:none;flex-direction:column}
+#dscr.on{display:flex;animation:fu .2s ease}
+.dhdr{padding:calc(var(--st)+14px) 18px 12px;display:flex;align-items:center;gap:11px}
+.dcl{width:30px;height:30px;background:var(--s1);border:none;border-radius:50%;color:var(--tx2);font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.dctr{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx2);white-space:nowrap}
+.darea{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 18px;perspective:1000px}
+.dhint{font-size:12px;color:var(--tx3);margin-bottom:14px}
+.flipper{width:100%;max-width:360px;height:248px;cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform .46s cubic-bezier(.4,0,.2,1)}
+.flipper.fp{transform:rotateY(180deg)}
+.cface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--s1);border-radius:var(--rr);border:1px solid var(--bd2);padding:22px;display:flex;flex-direction:column;border-top-width:3px}
+.cfb{transform:rotateY(180deg)}
+.cfl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;color:var(--tx3)}
+.cfb .cfl{color:var(--or)}
+.cft{font-size:18px;font-weight:700;flex:1;display:flex;align-items:center;line-height:1.3}
+.cfd{font-size:13px;line-height:1.65;flex:1;overflow-y:auto}
+.cfh{display:flex;align-items:center;gap:4px;color:var(--tx3);font-size:10px;margin-top:10px}
+.dact{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:0 18px 14px}
+.dab{padding:15px;border-radius:var(--rr);border:2px solid;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;font-weight:600;font-size:13px;transition:transform .1s}
+.dab:active{transform:scale(.96)}
+.dabl{border-color:var(--a);background:var(--ab);color:var(--a)}
+.dabk{border-color:var(--g);background:var(--gb);color:var(--g)}
+.dsk{text-align:center;padding-bottom:calc(var(--sb)+10px);color:var(--tx3);font-size:12px;cursor:pointer}
+.ddone{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 22px;text-align:center;gap:13px}
+.ddone h2{font-size:25px;font-weight:800}
+.ddone p{font-size:13px;color:var(--tx2);line-height:1.6}
+
+/* ═══ QUIZ ═════════════════════════════════════════════ */
+.qdfr{display:flex;align-items:center;gap:10px;padding:12px 15px;cursor:pointer;border-bottom:1px solid var(--bd);transition:background .1s}
+.qdfr:last-child{border-bottom:none}
+.qdfr.sel{background:var(--s2)}
+.qdfn{font-size:13px;font-weight:600;flex:1}
+.qdfc{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx2)}
+.qdfd{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+#qscr{position:fixed;inset:0;z-index:400;background:var(--bg);display:none;flex-direction:column}
+#qscr.on{display:flex}
+.qhdr{padding:calc(var(--st)+12px) 18px 11px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--bd)}
+.qscrl{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 18px calc(var(--sb)+28px)}
+.qq{font-size:15px;font-weight:600;line-height:1.55;margin-bottom:20px}
+.qopt{display:flex;align-items:flex-start;gap:10px;padding:12px 13px;border-radius:var(--rs);border:1.5px solid var(--bd2);background:var(--s1);margin-bottom:9px;cursor:pointer;transition:all .14s}
+.qopt.qc{border-color:var(--g);background:var(--gb)}
+.qopt.qw{border-color:var(--r);background:var(--rb)}
+.qopt.qd{opacity:.38}
+.olet{width:25px;height:25px;border-radius:50%;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--tx2);flex-shrink:0}
+.qopt.qc .olet{background:var(--g);color:#fff}
+.qopt.qw .olet{background:var(--r);color:#fff}
+.otxt{font-size:13px;line-height:1.5;flex:1;padding-top:3px}
+.expbox{border-radius:var(--rs);padding:12px 14px;background:var(--bb);border-left:3px solid var(--b);margin-bottom:13px}
+.explbl{font-size:9px;font-weight:700;color:var(--b);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.exptxt{font-size:13px;line-height:1.65}
+.exptog{display:flex;align-items:center;gap:5px;color:var(--b);font-size:13px;font-weight:600;cursor:pointer;margin-bottom:11px}
+.scard{border-top-width:4px;text-align:center;padding:25px 18px;margin-bottom:17px}
+.snum{font-size:52px;font-weight:800;line-height:1;margin-bottom:7px}
+.ssub{font-size:13px;color:var(--tx2);margin-bottom:13px}
+.wi{border-radius:var(--rs);padding:12px;border:1px solid var(--bd2);margin-bottom:9px;border-left-width:3px;border-left-color:var(--r)}
+.wiq{font-size:13px;font-weight:600;margin-bottom:7px;line-height:1.4}
+.wiy{font-size:11px;color:var(--r);margin-bottom:2px}
+.wic{font-size:11px;color:var(--g);margin-bottom:7px}
+.wie{font-size:11px;color:var(--tx2);line-height:1.6}
+
+/* ═══ TRACKER ══════════════════════════════════════════ */
+.wg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:17px}
+.wc{display:flex;flex-direction:column;align-items:center;gap:4px}
+.wd{width:25px;height:25px;border-radius:50%;background:var(--s2);border:1.5px solid var(--bd)}
+.wd.std{background:var(--or);border-color:var(--or)}
+.wl{font-size:8px;font-weight:700;color:var(--tx3);text-transform:uppercase}
+.si{display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-bottom:1px solid var(--bd)}
+.si:last-child{border-bottom:none}
+.sd{background:var(--s2);border-radius:var(--rs);padding:7px 9px;text-align:center;min-width:41px}
+.sm{font-size:8px;font-weight:700;color:var(--or);text-transform:uppercase;letter-spacing:.08em}
+.sdn{font-size:18px;font-weight:800;line-height:1}
+.sinf{flex:1}
+.smin{font-size:13px;font-weight:700;margin-bottom:3px}
+.cdots{display:flex;gap:3px}
+.cdot{width:7px;height:7px;border-radius:50%}
+#lm{position:fixed;inset:0;z-index:500;display:none}
+#lm.on{display:block}
+.lo{position:absolute;inset:0;background:rgba(0,0,0,.7)}
+.ls{position:absolute;bottom:0;left:0;right:0;background:var(--s1);border-radius:22px 22px 0 0;padding-bottom:var(--sb);max-height:92dvh;overflow-y:auto;transform:translateY(100%);transition:transform .32s cubic-bezier(.33,1,.68,1)}
+#lm.on .ls{transform:none}
+.lhdr{padding:13px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bd)}
+.lhdr h2{font-size:16px;font-weight:700}
+.lsave{color:var(--or);font-size:13px;font-weight:700;border:none;background:none;cursor:pointer}
+.lcanc{color:var(--tx2);font-size:13px;border:none;background:none;cursor:pointer}
+.lbody{padding:16px}
+.fld{font-size:10px;font-weight:700;color:var(--tx2);letter-spacing:.05em;text-transform:uppercase;margin:13px 0 7px}
+.fld:first-child{margin-top:0}
+.linp{width:100%;background:var(--s2);border:1px solid var(--bd2);border-radius:var(--rs);padding:11px 13px;font-family:'Inter',sans-serif;font-size:14px;color:var(--tx);outline:none;-webkit-appearance:none}
+.linp::placeholder{color:var(--tx3)}
+.dchips{display:flex;flex-wrap:wrap;gap:7px}
+.dchip{padding:6px 12px;border-radius:100px;border:1.5px solid var(--bd2);font-size:11px;font-weight:600;color:var(--tx2);cursor:pointer;transition:all .12s}
+.cbtns{display:flex;gap:8px}
+.cbtn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--bd2);background:transparent;font-size:15px;font-weight:700;color:var(--tx2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .12s}
+.cbtn.on{border-color:var(--or);background:var(--or-d);color:var(--or)}
+.cdi{display:flex;gap:11px;padding:12px 14px;border-bottom:1px solid var(--bd);align-items:flex-start}
+.cdi:last-child{border-bottom:none}
+.cdd{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--or);text-transform:uppercase;min-width:39px;padding-top:2px}
+.cdf{font-size:13px;font-weight:700;margin-bottom:2px}
+.cds{font-size:11px;color:var(--tx2);line-height:1.5}
+
+/* ═══ REFERENCE ════════════════════════════════════════ */
+.rtabs{display:flex;gap:7px;margin-bottom:13px;flex-wrap:wrap}
+.csh{border-radius:var(--rr);overflow:hidden;border:1px solid var(--bd);margin-bottom:10px}
+.cshdr{padding:13px 15px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;background:var(--s1)}
+.cstl{font-size:13px;font-weight:700}
+.csarr{color:var(--tx3);font-size:13px;transition:transform .2s}
+.csb{display:none;background:var(--s2)}
+.csb.on{display:block}
+.csr{display:flex;gap:10px;padding:10px 15px;border-bottom:1px solid var(--bd);align-items:flex-start}
+.csr:last-child{border-bottom:none}
+.csrl{font-size:11px;font-weight:600;color:var(--tx2);flex:0 0 42%;line-height:1.4}
+.csrv{font-size:11px;flex:1;line-height:1.5}
+.mc{border-radius:var(--rr);border:1px solid var(--bd2);background:var(--s1);padding:14px;margin-bottom:9px}
+.mco{font-size:10px;font-weight:700;color:var(--or);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.mch{font-size:14px;line-height:1.65}
+.scnc{border-radius:var(--rr);border:1px solid var(--bd2);background:var(--s1);margin-bottom:11px;overflow:hidden;cursor:pointer;transition:transform .1s}
+.scnc:active{transform:scale(.98)}
+.scnh{padding:14px}
+.scnd{display:inline-flex;align-items:center;padding:3px 9px;border-radius:100px;font-size:10px;font-weight:700;margin-bottom:7px}
+.scnt{font-size:14px;font-weight:700;margin-bottom:4px}
+.scnctx{font-size:12px;color:var(--tx2);line-height:1.5}
+.scnsvc{display:flex;flex-wrap:wrap;gap:5px;padding:0 14px 12px}
+.scnsv{padding:3px 9px;border-radius:100px;background:var(--s2);border:1px solid var(--bd2);font-size:10px;font-weight:600;color:var(--tx2)}
+.scnsol{padding:13px;background:var(--s2);border-top:1px solid var(--bd);font-size:13px;line-height:1.65}
+.scnkp{display:flex;gap:7px;margin-top:7px;align-items:flex-start}
+.scnkp::before{content:'✓';color:var(--g);font-weight:700;font-size:12px;flex-shrink:0}
+.scnkpt{font-size:12px;color:var(--tx2);line-height:1.5;flex:1}
+/* theme btn */
+.thbtn{width:30px;height:30px;border-radius:50%;background:var(--s2);border:none;color:var(--tx2);font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app">
+
+<div id="ib"><span>📲</span><span>Tap Share → Add to Home Screen for app experience</span><button onclick="document.getElementById('ib').style.display='none';localStorage.setItem('ib','1')">✕</button></div>
+
+<!-- HOME -->
+<div id="s-home" class="scr on">
+  <div class="scrl">
+    <div class="hero">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between">
+        <div>
+          <div class="hero-ey">AWS Certified · SOA-C03</div>
+          <div class="hero-h">CloudOps<br>Engineer</div>
+          <div class="hero-s">Associate · Master Study Guide</div>
+        </div>
+        <button class="thbtn" onclick="toggleTheme()" id="thbtn">☀️</button>
+      </div>
+      <div class="hero-pills">
+        <span class="hero-pill">65 Questions</span>
+        <span class="hero-pill">130 Minutes</span>
+        <span class="hero-pill">720 / 1000 to Pass</span>
+      </div>
+    </div>
+    <div class="srow">
+      <div class="sc"><div class="sv" id="h-s">0</div><div class="sl">Sessions</div></div>
+      <div class="sc"><div class="sv" id="h-k" style="color:var(--g)">0</div><div class="sl">Cards Known</div></div>
+      <div class="sc"><div class="sv" id="h-q" style="color:var(--a)">—</div><div class="sl">Quiz Avg</div></div>
+    </div>
+    <div class="qg">
+      <div class="qc" style="border-color:var(--d1)" onclick="goTab('study')"><div class="qi">📖</div><div class="ql">Study Modules</div></div>
+      <div class="qc" style="border-color:var(--d2)" onclick="goTab('flash')"><div class="qi">🃏</div><div class="ql">Flashcard Drill</div></div>
+      <div class="qc" style="border-color:var(--d4)" onclick="goTab('quiz')"><div class="qi">🎯</div><div class="ql">Practice Quiz</div></div>
+      <div class="qc" style="border-color:var(--d6)" onclick="goTab('track')"><div class="qi">📅</div><div class="ql">Study Tracker</div></div>
+    </div>
+    <div class="stl">Domain Readiness</div>
+    <div style="padding:0 18px" id="h-bars"></div>
+    <div class="stl">Daily Reminders</div>
+    <div style="padding:0 18px 10px">
+      <div class="tip-row">⚡ Active recall beats passive reading — close the notes and write from memory first.</div>
+      <div class="tip-row">🔁 Spaced repetition: Day 1 → 3 → 7 → 14 → 30. Review hardest cards first.</div>
+      <div class="tip-row">🎯 Understand WHY a solution works — the exam tests reasoning, not memorisation.</div>
+    </div>
+  </div>
+</div>
+
+<!-- STUDY -->
+<div id="s-study" class="scr">
+  <div class="shd"><h1>Study Modules</h1><p>6 domains · Textbook-style deep dives with chapter notes</p></div>
+  <div class="scrl" style="padding:14px 16px" id="domain-list"></div>
+</div>
+
+<!-- Domain sheet -->
+<div class="ov" id="ov-d" onclick="closeSht('d')"></div>
+<div class="sht" id="sh-d">
+  <div class="shdl"></div>
+  <div class="shdr">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px">
+      <div style="flex:1">
+        <div class="bdg" id="shd-badge" style="margin-bottom:6px"></div>
+        <div style="font-size:19px;font-weight:800" id="shd-title"></div>
+        <div style="font-size:12px;color:var(--tx2);margin-top:4px;line-height:1.5" id="shd-ov"></div>
+      </div>
+      <button class="shcl" onclick="closeSht('d')">✕</button>
+    </div>
+    <button style="display:flex;align-items:center;gap:7px;width:100%;padding:10px 13px;border-radius:var(--rs);border:1.5px solid var(--bd2);background:transparent;cursor:pointer;color:var(--tx2);font-size:13px;font-weight:600;margin-bottom:2px" id="shd-nb" onclick="openNotes()">
+      ✏️ <span id="shd-nl">Add My Notes</span>
+    </button>
+    <div id="shd-np" style="display:none;margin-top:7px"></div>
+  </div>
+  <div class="shscrl">
+    <div style="font-size:13px;font-weight:700;margin:10px 0 8px">Chapters</div>
+    <div id="shd-chaps"></div>
+  </div>
+</div>
+
+<!-- Chapter sheet -->
+<div class="ov" id="ov-ch" onclick="closeSht('ch')" style="z-index:210"></div>
+<div class="sht" id="sh-ch" style="z-index:211">
+  <div class="shdl"></div>
+  <div class="shdr">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:5px">
+      <div style="font-size:18px;font-weight:800;flex:1" id="shch-t"></div>
+      <button class="shcl" onclick="closeSht('ch')">✕</button>
+    </div>
+    <div style="font-size:13px;color:var(--tx2);line-height:1.65;font-style:italic" id="shch-i"></div>
+  </div>
+  <div class="shscrl" id="shch-b"></div>
+</div>
+
+<!-- Notes sheet -->
+<div class="ov" id="ov-n" onclick="closeSht('n')" style="z-index:220"></div>
+<div class="sht" id="sh-n" style="z-index:221">
+  <div class="shdl"></div>
+  <div class="shdr" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--bd);margin-bottom:0">
+    <span style="font-size:16px;font-weight:700">My Notes</span>
+    <div style="display:flex;gap:8px">
+      <button onclick="saveNotes()" style="background:var(--or);color:#0a0f1c;border:none;padding:7px 16px;border-radius:100px;font-weight:700;font-size:13px;cursor:pointer">Save</button>
+      <button class="shcl" onclick="closeSht('n')">✕</button>
+    </div>
+  </div>
+  <div class="shscrl" style="padding-top:13px">
+    <textarea class="notes-ta" id="notes-ta" placeholder="Write your notes for this domain here…"></textarea>
+  </div>
+</div>
+
+<!-- FLASHCARDS -->
+<div id="s-flash" class="scr">
+  <div class="shd"><h1>Flashcards</h1><p id="fl-sub">56 cards · 6 domains</p></div>
+  <div class="scrl" style="padding:14px 16px">
+    <div style="font-size:10px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px">Domain</div>
+    <div class="frow" id="fl-df"></div>
+    <div style="font-size:10px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 7px">Status</div>
+    <div class="frow" id="fl-sf">
+      <div class="pill on" data-s="all" onclick="setFLS('all')">All</div>
+      <div class="pill" data-s="learning" onclick="setFLS('learning')">↻ Learning</div>
+      <div class="pill" data-s="unseen" onclick="setFLS('unseen')">● Unseen</div>
+    </div>
+    <div class="fsg" style="margin:13px 0">
+      <div class="fsc"><div class="fsv" id="fs-k" style="color:var(--g)">0</div><div class="fsl">Known</div></div>
+      <div class="fsc"><div class="fsv" id="fs-l" style="color:var(--a)">0</div><div class="fsl">Learning</div></div>
+      <div class="fsc"><div class="fsv" id="fs-u" style="color:var(--tx3)">0</div><div class="fsl">Unseen</div></div>
+    </div>
+    <button class="btn bp bbl" id="fl-drill-btn" onclick="startDrill()" style="margin-bottom:13px">Drill Cards</button>
+    <div id="fl-list" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+</div>
+
+<!-- Drill screen -->
+<div id="dscr">
+  <div class="dhdr">
+    <button class="dcl" onclick="closeDrill()">✕</button>
+    <div style="flex:1;padding:0 10px"><div class="pb"><div class="pbf" id="dp-pb" style="background:var(--or);width:0%"></div></div></div>
+    <div class="dctr" id="dp-ctr">1/1</div>
+  </div>
+  <div id="d-area" class="darea">
+    <div class="dhint" id="dp-hint">Tap card to reveal definition</div>
+    <div class="flipper" id="flipper" onclick="flipCard()">
+      <div class="cface cf-f" id="cf-f"><div class="cfl">Term</div><div class="cft" id="cf-t"></div><div class="cfh">↩ tap to flip</div></div>
+      <div class="cface cfb" id="cf-b"><div class="cfl">Definition</div><div class="cfd" id="cf-d"></div></div>
+    </div>
+  </div>
+  <div class="dact" id="d-act" style="display:none">
+    <button class="dab dabl" onclick="markCard('learning')">↻ Still Learning</button>
+    <button class="dab dabk" onclick="markCard('known')">✓ Got It!</button>
+  </div>
+  <div class="dsk" id="d-skip" onclick="skipCard()">Skip →</div>
+  <div class="ddone" id="d-done" style="display:none">
+    <div style="font-size:58px">🎯</div>
+    <h2>Round Complete!</h2>
+    <p id="dd-txt"></p>
+    <div class="pb" style="width:100%;height:8px;margin:3px 0 16px"><div class="pbf" id="dd-pb" style="background:var(--g)"></div></div>
+    <button class="btn bp bbl" onclick="restartDrill()" style="margin-bottom:8px">Drill Again</button>
+    <button class="btn bg bbl" onclick="closeDrill()">Back to Flashcards</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="s-quiz" class="scr">
+  <div class="shd"><h1>Practice Quiz</h1><p>25 questions with detailed explanations</p></div>
+  <div class="scrl" style="padding:14px 16px">
+    <div id="qz-past" style="display:none;margin-bottom:13px">
+      <div class="srow" style="padding:0;margin-bottom:0" id="qz-sg"></div>
+    </div>
+    <div style="font-size:13px;font-weight:700;margin-bottom:8px">Filter by Domain</div>
+    <div class="card" style="padding:0;margin-bottom:13px;overflow:hidden" id="qz-df"></div>
+    <button class="btn bp bbl" id="qz-go" onclick="startQuiz()">Start Quiz — 25 Questions</button>
+    <button class="btn bg bbl" style="margin-top:8px" onclick="showQHistory()">View History</button>
+  </div>
+</div>
+
+<div id="qscr">
+  <div class="qhdr">
+    <button class="dcl" onclick="closeQuiz()">✕</button>
+    <div style="flex:1;padding:0 10px"><div class="pb"><div class="pbf" id="qp-pb" style="background:var(--or);width:0%"></div></div></div>
+    <div class="dctr" id="qp-ctr">1/25</div>
+  </div>
+  <div class="qscrl" id="qz-scroll"></div>
+</div>
+
+<!-- TRACKER -->
+<div id="s-track" class="scr">
+  <div class="shd"><h1>Study Tracker</h1><p>Consistency is how the exam gets easier</p></div>
+  <div class="scrl" style="padding:14px 16px">
+    <div style="font-size:10px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">This Week</div>
+    <div class="wg" id="wg"></div>
+    <button class="btn bp bbl" onclick="openLog()" style="margin-bottom:14px">+ Log Study Session</button>
+    <div class="srow" style="padding:0;margin-bottom:15px" id="tr-stats"></div>
+    <div style="font-size:14px;font-weight:700;margin-bottom:8px">7-Day Final Week Plan</div>
+    <div class="card" style="padding:0;margin-bottom:15px;overflow:hidden">
+      <div class="cdi"><div class="cdd">Day 7</div><div><div class="cdf">Domains 1 &amp; 2</div><div class="cds">CloudWatch, CloudTrail, Config, EventBridge, DR strategies, AWS Backup</div></div></div>
+      <div class="cdi"><div class="cdd">Day 6</div><div><div class="cdf">Domains 3 &amp; 4</div><div class="cds">CloudFormation, SSM, Deployment strategies, IAM, KMS, GuardDuty, WAF</div></div></div>
+      <div class="cdi"><div class="cdd">Day 5</div><div><div class="cdf">Domains 5 &amp; 6</div><div class="cds">VPC, SG vs NACL, Load Balancers, Direct Connect, Cost tools, Savings Plans</div></div></div>
+      <div class="cdi"><div class="cdd">Day 4</div><div><div class="cdf">Weak Areas</div><div class="cds">Review every topic marked confidence 1–2 in your session logs</div></div></div>
+      <div class="cdi"><div class="cdd">Day 3</div><div><div class="cdf">Full Practice Quiz</div><div class="cds">Timed run. Review ALL wrong answers with explanations.</div></div></div>
+      <div class="cdi"><div class="cdd">Day 2</div><div><div class="cdf">Flashcard Drill</div><div class="cds">Hard cards and unseen cards only. Light reading, rest in the evening.</div></div></div>
+      <div class="cdi"><div class="cdd">Day 1</div><div><div class="cdf">🧘 Rest + Reference</div><div class="cds">Cheat sheets and mnemonics only. Sleep 8 hours. You are ready.</div></div></div>
+    </div>
+    <div style="font-size:14px;font-weight:700;margin-bottom:8px">Session History</div>
+    <div id="sess-hist"></div>
+    <div style="text-align:center;margin-top:20px">
+      <button onclick="if(confirm('Reset ALL progress? This cannot be undone.'))resetAll()" style="background:none;border:none;color:var(--tx3);font-size:12px;cursor:pointer">🗑 Reset All Progress</button>
+    </div>
+  </div>
+</div>
+
+<div id="lm">
+  <div class="lo" onclick="closeLog()"></div>
+  <div class="ls">
+    <div style="width:34px;height:4px;background:var(--bd3);border-radius:2px;margin:11px auto 0"></div>
+    <div class="lhdr"><button class="lcanc" onclick="closeLog()">Cancel</button><h2>Log Session</h2><button class="lsave" onclick="saveLog()">Save</button></div>
+    <div class="lbody">
+      <div class="fld">Minutes Studied</div>
+      <input class="linp" id="l-min" type="number" placeholder="e.g. 45" inputmode="numeric">
+      <div class="fld">Domains Covered</div>
+      <div class="dchips" id="l-dc"></div>
+      <div class="fld">Confidence (1=rough · 5=solid)</div>
+      <div class="cbtns" id="l-cb"></div>
+      <div class="fld">Notes (optional)</div>
+      <textarea class="linp" id="l-nt" rows="3" placeholder="What clicked? What needs more review?" style="resize:none;height:72px"></textarea>
+      <div style="height:18px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- REFERENCE -->
+<div id="s-more" class="scr">
+  <div class="shd"><h1>Reference</h1><p>Cheat sheets · Memory tricks · Scenario walkthroughs</p></div>
+  <div class="scrl" style="padding:14px 16px">
+    <div class="rtabs">
+      <button class="btn bsm" id="rt-cs" onclick="showRef('cs')" style="background:var(--or);color:#0a0f1c">Cheat Sheets</button>
+      <button class="btn bsm bs" id="rt-mn" onclick="showRef('mn')">Mnemonics</button>
+      <button class="btn bsm bs" id="rt-sc" onclick="showRef('sc')">Scenarios</button>
+    </div>
+    <div id="ref-cs"></div>
+    <div id="ref-mn" style="display:none"></div>
+    <div id="ref-sc" style="display:none"></div>
+  </div>
+</div>
+
+<!-- TAB BAR -->
+<div id="tbar">
+  <div class="tab on" data-t="home" onclick="goTab('home')"><div class="ti">🏠</div><div class="tl">Home</div></div>
+  <div class="tab" data-t="study" onclick="goTab('study')"><div class="ti">📖</div><div class="tl">Study</div></div>
+  <div class="tab" data-t="flash" onclick="goTab('flash')"><div class="ti">🃏</div><div class="tl">Cards</div></div>
+  <div class="tab" data-t="quiz" onclick="goTab('quiz')"><div class="ti">🎯</div><div class="tl">Quiz</div></div>
+  <div class="tab" data-t="track" onclick="goTab('track')"><div class="ti">📅</div><div class="tl">Tracker</div></div>
+  <div class="tab" data-t="more" onclick="goTab('more')"><div class="ti">📋</div><div class="tl">Reference</div></div>
+</div>
+</div>
+
+<script>
+const DATA={"DOMAINS":[{"id":1,"color":"#3b82f6","short":"Monitoring","title":"Monitoring, Logging & Remediation","weight":"20%","services":"CloudWatch \u00b7 CloudTrail \u00b7 Config \u00b7 EventBridge \u00b7 SSM","overview":"Domain 1 covers the tools AWS provides to observe, record, and automatically respond to changes in your environment. It is the highest-weighted domain at 20% of the exam \u2014 expect 13 questions on CloudWatch, CloudTrail, Config, EventBridge, and SSM.","chapters":[{"id":"1-1","title":"Amazon CloudWatch","intro":"CloudWatch is AWS's primary observability service. It collects metrics, logs, and events from AWS resources and applications, then lets you visualize, alarm, and act on that data in real time.","sections":[{"heading":"Metrics","body":"A metric is a time-ordered set of data points sent to CloudWatch. Every AWS service publishes metrics to a namespace (e.g. AWS/EC2). Each metric can have dimensions \u2014 key-value pairs that narrow scope (e.g. InstanceId=i-1234). Metrics are stored for 15 months.\n\nEC2 publishes these automatically (no agent): CPUUtilization, NetworkIn, NetworkOut, DiskReadOps, DiskWriteOps, StatusCheckFailed. Memory, disk space, and swap are NOT published automatically \u2014 they require the CloudWatch Agent.","tip":{"type":"warn","text":"The CloudWatch Agent MUST be installed on EC2 to collect memory, disk, and custom metrics. This is the most-tested CloudWatch fact. Detailed monitoring only changes frequency \u2014 it does not add new metric types."}},{"heading":"Alarms","body":"A CloudWatch Alarm monitors one metric over a time window and transitions between three states: OK (within threshold), ALARM (breached \u2014 triggers actions), INSUFFICIENT_DATA (not enough data points yet).\n\nM-of-N evaluation: the alarm fires when M out of N consecutive evaluation periods breach the threshold. Understanding M-of-N is important for the exam.\n\nAlarm actions: SNS notification, Auto Scaling policy, EC2 action (stop/start/reboot/recover), SSM OpsCenter item.\n\nComposite Alarms combine multiple alarms with AND/OR logic to reduce noise. Only pages on-call when BOTH CPU alarm AND memory alarm are firing simultaneously.","tip":{"type":"tip","text":"When an alarm triggers an Auto Scaling action, it triggers the scaling POLICY \u2014 not a direct instance launch. The ASG policy determines what happens."}},{"heading":"CloudWatch Logs","body":"CloudWatch Logs centralizes log data into Log Groups. Each Log Group contains Log Streams (one per source). By default, logs never expire \u2014 always set retention policies.\n\nMetric Filters extract custom metrics from log data matching a pattern. Example: filter on ERROR, publish ErrorCount metric.\n\nLogs Insights: SQL-like query engine across multiple log groups simultaneously. Supports aggregation, filtering, visualization.\n\nSubscription Filters stream log data in near real-time to Kinesis Firehose, Kinesis Streams, or Lambda for third-party integration.","tip":{"type":"pro","text":"For 'stream logs to Splunk/SIEM cross-account in real time' \u2192 Subscription Filter \u2192 Kinesis Data Firehose \u2192 destination. This is the standard centralized logging pattern."}},{"heading":"CloudWatch Agent","body":"Software installed on EC2 (or on-premises servers) that collects OS-level metrics and logs. Config stored in SSM Parameter Store.\n\nAgent collects: memory utilization, disk space, disk I/O, swap usage, per-core CPU, and any custom application log files you specify.\n\nSetup: (1) IAM role with CloudWatchAgentServerPolicy, (2) install agent package, (3) configure via wizard or SSM Parameter Store, (4) start agent."}]},{"id":"1-2","title":"AWS CloudTrail","intro":"CloudTrail records API calls made in your AWS account \u2014 WHO did WHAT, from WHERE, WHEN. It is the primary audit trail for security and compliance investigations.","sections":[{"heading":"How CloudTrail works","body":"CloudTrail is enabled by default, retaining 90 days of management event history free. To retain beyond 90 days or capture data events, create a Trail.\n\nEvent types:\n\u2022 Management Events \u2014 create/delete/modify resource API calls (enabled by default)\n\u2022 Data Events \u2014 S3 object-level ops (GetObject, PutObject), Lambda invocations, DynamoDB item ops. NOT on by default \u2014 very high volume, additional cost.\n\u2022 Insight Events \u2014 ML-detected unusual API call patterns (spikes, drops)","tip":{"type":"warn","text":"Data events are NOT logged by default and cost extra. For auditing S3 object access (who downloaded a specific file), data events must be explicitly enabled on the trail."}},{"heading":"Organization trails and integrity","body":"Multi-region trail: automatically applies to all current and future regions \u2014 ensures complete API activity capture.\n\nOrganization Trail: created in the management account, automatically covers all member accounts. Members can see it exists but cannot modify it.\n\nLog file integrity validation: CloudTrail creates SHA-256 digest files. Use aws cloudtrail validate-logs to prove logs have not been tampered with \u2014 critical for forensic evidence.","tip":{"type":"tip","text":"CloudTrail answers WHO (actor) and WHAT (action). Config answers WHAT changed (state). For full compliance coverage, you need both services."}}]},{"id":"1-3","title":"AWS Config","intro":"AWS Config continuously records resource configuration states and evaluates them against desired configurations using Config Rules. It answers: what changed, when, and is it compliant?","sections":[{"heading":"Configuration recording","body":"Config records configuration items (CIs) \u2014 snapshots of a resource's configuration at a point in time. The Config timeline shows every configuration change for any resource.\n\nConfig also tracks relationships between resources: which EC2 instances use which security groups, which EBS volumes are attached where.","tip":{"type":"tip","text":"Config is REGIONAL \u2014 must be enabled in each region separately. Enabling in us-east-1 does NOT monitor resources in eu-west-1."}},{"heading":"Config Rules and remediation","body":"Config Rules evaluate resource configurations against policies. Triggers: on configuration change, or periodically.\n\nAWS managed rules (150+): restricted-ssh, s3-bucket-public-read-prohibited, ec2-instances-in-vpc, required-tags, and many more.\n\nCustom rules: Lambda function for custom evaluation logic.\n\nConformance Packs: bundle of Rules + remediation actions. Pre-built for CIS, PCI-DSS, NIST.\n\nAutomatic remediation: Config + SSM Automation document. When NON_COMPLIANT, SSM Automation runs automatically to fix the resource.","tip":{"type":"pro","text":"The standard remediation pattern: Config Rule \u2192 NON_COMPLIANT \u2192 EventBridge or Config Remediation Action \u2192 SSM Automation Document \u2192 fix the resource. Know this pattern cold."}}]},{"id":"1-4","title":"Amazon EventBridge","intro":"EventBridge is a serverless event bus routing events between AWS services, custom apps, and SaaS partners. It is the backbone of event-driven automation in AWS.","sections":[{"heading":"Event buses and rules","body":"Three event bus types:\n\u2022 Default bus \u2014 receives events from AWS services automatically\n\u2022 Custom buses \u2014 for your own application events\n\u2022 Partner buses \u2014 for SaaS partner events\n\nRules match events using event patterns (JSON filter) and route to 1-5 targets. Rules can also use cron or rate schedules.","tip":{"type":"tip","text":"The most common EventBridge exam mistake: event pattern doesn't match the actual event structure. Always test patterns against a sample event in the console before deploying."}},{"heading":"Common patterns","body":"GuardDuty finding \u2192 EventBridge \u2192 Lambda \u2192 isolate compromised instance\nConfig NON_COMPLIANT \u2192 EventBridge \u2192 SSM Automation \u2192 fix resource\nEC2 terminated \u2192 EventBridge \u2192 SNS \u2192 alert ops team\nSchedule (Monday 6AM) \u2192 EventBridge \u2192 Lambda \u2192 weekly cost report\nHealth event \u2192 EventBridge \u2192 SNS \u2192 notify on-call\n\nSupported targets: Lambda, SQS, SNS, Step Functions, SSM Automation, EC2 Run Command, Kinesis, API destinations (external HTTP endpoints).","tip":{"type":"pro","text":"For 'automate response to security/compliance finding' \u2192 the answer is always: Source Service \u2192 EventBridge Rule \u2192 Target. Memorize this three-part pattern."}}]},{"id":"1-5","title":"AWS Systems Manager (SSM)","intro":"Systems Manager is a collection of operational tools for managing EC2 and on-premises servers at scale. One of the most heavily tested topics on SOA-C03.","sections":[{"heading":"Session Manager","body":"Interactive shell access WITHOUT open inbound ports, SSH keys, or bastion hosts.\n\nPrerequisites: SSM Agent installed + IAM instance profile with AmazonSSMManagedInstanceCore + VPC endpoints for private instances.\n\nSession logging: activity can be recorded to CloudWatch Logs and/or S3 for compliance auditing.","tip":{"type":"warn","text":"Session Manager is the exam's preferred answer for: eliminating SSH, removing bastion hosts, connecting to private instances without opening ports. It appears constantly."}},{"heading":"Run Command, Patch Manager, Parameter Store","body":"Run Command: execute SSM documents on many instances simultaneously. Target by ID, tag, or resource group. No SSH or open ports.\n\nPatch Manager: automates OS patching. Patch Baseline defines approved patches. Maintenance Windows define when patching runs (cron schedule).\n\nParameter Store: hierarchical config storage. Standard tier: free, 4KB, no expiry. Advanced tier: $0.05/month, 8KB, parameter policies. SecureString = KMS-encrypted. No auto-rotation \u2014 use Secrets Manager for that.","tip":{"type":"warn","text":"Exam distinction: Parameter Store = encrypted config, NO auto-rotation. Secrets Manager = auto-rotating secrets with native Lambda rotation for RDS/Redshift. Know which to use for which scenario."}},{"heading":"Automation","body":"SSM Automation runs multi-step operational runbooks. Steps can be AWS API calls, Run Command, Lambda invocations, or approval gates (aws:approve action pauses for human approval via SNS).\n\nPre-built documents: AWS-StopEC2Instance, AWS-StartEC2Instance, AWS-CreateImage, AWS-EnableEC2DetailedMonitoring, and hundreds more.\n\nIntegrates with Config remediation: when a Config rule detects non-compliance, Automation runs automatically to fix it."}]}]},{"id":2,"color":"#14b8a6","short":"Reliability","title":"Reliability & Business Continuity","weight":"16%","services":"RTO/RPO \u00b7 AWS Backup \u00b7 Multi-AZ \u00b7 DR Strategies \u00b7 Route 53","overview":"Domain 2 covers designing and operating systems that remain available during failures and can recover from disasters. Understanding RTO, RPO, and the four DR strategies is essential \u2014 these concepts appear in questions across multiple domains.","chapters":[{"id":"2-1","title":"Recovery Objectives: RTO and RPO","intro":"Before designing any DR solution, you must understand what the business needs. RTO and RPO are set by business stakeholders, not engineers, and they drive every architectural decision.","sections":[{"heading":"RTO and RPO defined","body":"RTO (Recovery Time Objective): maximum acceptable time a system can be DOWN after a disaster. Answers: how long can we be offline?\n\u2022 RTO = 4 hours: system can be down up to 4 hours\n\u2022 RTO = 15 min: must be operational within 15 minutes\n\u2022 RTO = 0: no downtime acceptable (Active/Active)\n\nRPO (Recovery Point Objective): maximum acceptable DATA LOSS measured in time. Answers: how much data can we afford to lose?\n\u2022 RPO = 1 hour: backups must run at least hourly\n\u2022 RPO = 0: zero data loss acceptable (synchronous replication)\n\u2022 RPO = 24 hours: daily backups are sufficient\n\nA shorter RTO or RPO = more expensive, more complex architecture.","tip":{"type":"tip","text":"RTO = Recovery Time = how long you're DOWN. RPO = Recovery Point = last good backup. Think of RPO as the save point in a video game \u2014 how far back do you have to restart?"}}]},{"id":"2-2","title":"Disaster Recovery Strategies","intro":"AWS defines four DR strategies in order of cost and recovery speed. You must know all four cold \u2014 exam questions give RTO/RPO requirements and ask which strategy to use.","sections":[{"heading":"Backup and Restore","body":"Back up data to S3. When disaster strikes, provision infrastructure from scratch and restore data.\nRTO: Hours | RPO: Hours | Cost: $ (cheapest)\nBest for: Non-critical, relaxed RTO/RPO, dev environments.\nOptimization: pre-create AMIs, launch templates, and VPCs in the DR region.","tip":{"type":"tip","text":"Exam question with RTO = 4 hours and RPO = 1 hour \u2192 Backup & Restore is the correct, most cost-effective answer. Don't over-engineer."}},{"heading":"Pilot Light","body":"A minimal core (typically just the database, replicated from production) runs continuously in DR. Scale up web and app tiers on disaster.\nRTO: Minutes\u2013Hours | RPO: Minutes | Cost: $$\nBest for: Systems where the database is the most critical component.","tip":{"type":"tip","text":"'Pilot light' = the small always-burning gas furnace flame, ready to ignite the full system. Only the critical data layer runs continuously."}},{"heading":"Warm Standby","body":"A scaled-down but fully functional copy of production runs in DR. All tiers are running but at reduced capacity. Scale up to full production on disaster.\nRTO: Minutes | RPO: Seconds\u2013Minutes | Cost: $$$\nBest for: Business-critical applications needing fast recovery."},{"heading":"Multi-Site Active/Active","body":"Full production capacity runs in multiple regions simultaneously. Traffic distributed across all sites. If one fails, others absorb all traffic automatically.\nRTO: Seconds | RPO: ~0 | Cost: $$$$\nBest for: Mission-critical \u2014 no tolerance for any downtime or data loss.","tip":{"type":"warn","text":"Multi-Site Active/Active is across REGIONS with full capacity. Multi-AZ is within ONE region. These are very different concepts with very different costs."}}]},{"id":"2-3","title":"AWS Backup","intro":"AWS Backup provides centralized, policy-driven backup management across multiple AWS services, eliminating the need to configure backups service-by-service.","sections":[{"heading":"Core concepts","body":"Backup Plan: schedule, retention period, lifecycle transitions, destination vault. Assign resources by tags or IDs.\nBackup Vault: logical container for recovery points. KMS-encrypted. Default vault cannot be deleted.\nRecovery Point: a backup of a specific resource at a point in time.\nSupported: EC2, EBS, RDS, Aurora, DynamoDB, EFS, FSx, S3, VMware.","tip":{"type":"tip","text":"AWS Backup is a management layer over native snapshots. It creates and manages EBS snapshots and RDS snapshots \u2014 it doesn't change the underlying backup mechanism, just centralizes the control plane."}},{"heading":"Vault Lock and cross-account","body":"Vault Lock (WORM): Governance mode = IAM permissions can remove it. Compliance mode = permanent after 72-hour cool-off, not even root can remove.\n\nCross-region copies: replicate recovery points to another region.\nCross-account copies: replicate to another account for organizational isolation.\nBackup Policies via AWS Organizations: centrally manage backup plans across all member accounts.","tip":{"type":"warn","text":"Compliance mode Vault Lock is truly irreversible after the cool-off period. Even AWS cannot override it. Test thoroughly in governance mode first."}}]},{"id":"2-4","title":"RDS Multi-AZ vs Read Replicas","intro":"This is one of the highest-frequency exam topics. Multi-AZ and Read Replicas solve completely different problems. Confusing them is the most common RDS mistake candidates make.","sections":[{"heading":"Multi-AZ \u2014 High Availability","body":"Synchronous standby replica in a different AZ. Every write is replicated to standby BEFORE acknowledging success. The standby is NOT accessible for reads \u2014 it exists purely for failover.\n\nFailover: RDS automatically updates the DNS CNAME to point to standby. Typically 60-120 seconds. Applications MUST use the RDS DNS endpoint (not IP) to benefit from automatic failover.","tip":{"type":"warn","text":"Multi-AZ standby CANNOT serve read traffic. It is invisible to applications except during failover. For read scaling, use Read Replicas."}},{"heading":"Read Replicas \u2014 Performance","body":"Asynchronous read-only copies. Applications connect to the Read Replica endpoint directly for read-heavy queries.\n\nCan be same AZ, different AZ, or different region (cross-region). Cross-region replicas serve both read performance and DR purposes.\n\nPromotion: Read Replicas can be MANUALLY promoted to standalone. This is NOT automatic and NOT the same as Multi-AZ failover.\n\nKey difference: Multi-AZ = automatic failover, synchronous. Read Replica = manual promotion, asynchronous, possible data lag.","tip":{"type":"tip","text":"Decision tree: 'automatic failover' \u2192 Multi-AZ. 'read scaling / offload reads' \u2192 Read Replica. 'promote if primary fails manually' \u2192 Cross-Region Read Replica promotion (NOT Multi-AZ)."}},{"heading":"Aurora specifics","body":"Aurora storage is fundamentally different: 6 copies across 3 AZs automatically. Can lose 2 copies with no write failure.\n\nAurora Replicas (up to 15): serve reads AND can be promoted automatically as writer.\nAurora Global Database: replication across regions, typically < 1 second lag.\n\nAurora has NO separate Multi-AZ option \u2014 the 6-copy distributed storage IS the HA mechanism."}]}]},{"id":3,"color":"#f59e0b","short":"Deployment","title":"Deployment, Provisioning & Automation","weight":"18%","services":"CloudFormation \u00b7 Systems Manager \u00b7 Elastic Beanstalk \u00b7 OpsWorks","overview":"Domain 3 covers deploying infrastructure and applications reliably and repeatably at scale. CloudFormation and SSM are the two most important services, appearing in almost every exam.","chapters":[{"id":"3-1","title":"AWS CloudFormation","intro":"CloudFormation is AWS's infrastructure-as-code (IaC) service. You define infrastructure in JSON/YAML templates; CloudFormation provisions and manages it as a Stack.","sections":[{"heading":"Template anatomy","body":"Sections (only Resources is required):\n\u2022 AWSTemplateFormatVersion (optional)\n\u2022 Description (optional)\n\u2022 Parameters (optional) \u2014 runtime inputs\n\u2022 Mappings (optional) \u2014 static lookup tables\n\u2022 Conditions (optional) \u2014 boolean logic\n\u2022 Resources (REQUIRED) \u2014 the AWS resources to create\n\u2022 Outputs (optional) \u2014 values to export","tip":{"type":"warn","text":"ONLY the Resources section is required. One of the most popular exam questions. A valid CloudFormation template can consist of nothing but a Resources section."}},{"heading":"Change Sets, Drift, StackSets","body":"Change Set: preview exactly what CloudFormation will add/modify/replace BEFORE executing. Does NOT auto-execute.\n\nDrift Detection: identifies resources modified outside CloudFormation. Does NOT fix drift \u2014 only detects it.\n\nStackSets: deploy stacks to multiple accounts/regions in one operation. With Organizations integration, automatically targets new accounts in OUs.","tip":{"type":"tip","text":"CloudFormation Drift \u2260 AWS Config. CloudFormation Drift only tracks resources IN the stack. Config tracks ALL supported resources regardless of how they were created."}},{"heading":"Deletion policies and Stack policies","body":"DeletionPolicy on a resource:\n\u2022 Delete (default) \u2014 resource is deleted with stack\n\u2022 Retain \u2014 resource persists in account\n\u2022 Snapshot \u2014 snapshot taken before deletion (RDS, EBS, ElastiCache)\n\nStack Policies: IAM-like JSON documents protecting specific resources from update actions. Prevent accidental replacement of critical resources like RDS databases.","tip":{"type":"pro","text":"To prevent CloudFormation from REPLACING (not just deleting) an RDS database during updates \u2192 Stack Policy denying Update:Replace on the RDS resource. DeletionPolicy Retain only protects against stack deletion, not replacement during updates."}}]},{"id":"3-2","title":"Deployment Strategies","intro":"Choosing the right deployment strategy is a core CloudOps skill. Each strategy has different trade-offs for downtime, rollback speed, and cost.","sections":[{"heading":"All at Once and Rolling","body":"All at Once: deploy to ALL instances simultaneously. Fastest, cheapest, causes downtime. Rollback = redeploy old version. Dev/test only.\n\nRolling: deploy to batches (25%, 50%, etc.). No full downtime. Reduced capacity during deploy. Slow rollback (must re-deploy old version). Mixed versions temporarily.\n\nRolling with Additional Batch: launches extra instances BEFORE updating. No capacity loss throughout deployment.","tip":{"type":"warn","text":"All at Once causes downtime. Never use for production unless you have a maintenance window."}},{"heading":"Immutable and Blue/Green","body":"Immutable: ALL new instances in a NEW Auto Scaling Group. Zero downtime. Instant rollback (terminate new ASG). Temporarily 2x cost. Same ELB \u2014 same environment.\n\nBlue/Green: completely SEPARATE environment with its own URL/endpoint. Zero downtime. Instant rollback (flip DNS back to blue). Highest cost. Allows full parallel testing.","tip":{"type":"tip","text":"Immutable = new ASG in same environment. Blue/Green = separate complete environment. Blue/Green allows you to test with real traffic before switching. Immutable doesn't."}},{"heading":"Canary","body":"Route small % (5-10%) of traffic to new version first. Monitor CloudWatch metrics and alarms. If healthy after the defined period, shift 100% of traffic. If alarms fire, automatic rollback.\n\nNatively supported by CodeDeploy for Lambda and ECS deployments.\n\nBest for: high-risk deployments where you want to validate with real production traffic before full cutover, limiting blast radius to a small fraction of users."}]}]},{"id":4,"color":"#ef4444","short":"Security","title":"Security & Compliance","weight":"16%","services":"IAM \u00b7 KMS \u00b7 Secrets Manager \u00b7 WAF \u00b7 Shield \u00b7 GuardDuty","overview":"Domain 4 covers implementing and operating security controls. IAM policy evaluation and the encryption ecosystem are the highest-frequency topics \u2014 expect nuanced scenario questions.","chapters":[{"id":"4-1","title":"IAM Policy Evaluation","intro":"Understanding how AWS evaluates IAM policies to determine access is fundamental. The evaluation logic is deterministic \u2014 learn the rules and you can reason through any scenario.","sections":[{"heading":"Evaluation order","body":"1. Explicit DENY: any explicit deny in ANY applicable policy immediately denies access. No exceptions, no overrides.\n2. Explicit ALLOW: if no explicit deny, any applicable policy with an explicit allow grants access.\n3. Implicit DENY: if there is no explicit allow anywhere, access is denied by default.\n\nApplicable policies: identity policies, resource-based policies, permission boundaries, SCPs, session policies.","tip":{"type":"warn","text":"Explicit DENY ALWAYS wins. No matter how many allow policies exist, a single explicit deny in any applicable policy overrides all of them. This is the most-tested IAM fact on the exam."}},{"heading":"Permission Boundaries and SCPs","body":"Permission Boundary: attached to an IAM entity (user/role). Defines MAXIMUM permissions \u2014 does NOT grant permissions. Effective = intersection of boundary AND identity policies.\n\nSCPs: AWS Organizations guardrails. Maximum permissions for all principals in member accounts. Do NOT grant \u2014 only restrict. Apply to ALL principals including root of member accounts (NOT root of management account).\n\nSCP + IAM intersection: if SCP denies an action AND IAM policy allows it \u2192 DENIED.","tip":{"type":"tip","text":"Permission Boundary = speed limiter on one car (one IAM entity). SCP = speed limiter on all cars in the entire fleet (entire account). Both limit but neither grant permissions."}}]},{"id":"4-2","title":"Encryption: KMS and Secrets Manager","intro":"Data protection through encryption is a core CloudOps responsibility. AWS KMS handles key management; Secrets Manager handles secret storage and automatic rotation.","sections":[{"heading":"AWS KMS","body":"KMS manages encryption keys. Every KMS API call is logged in CloudTrail.\n\nKey types:\n\u2022 AWS-managed (aws/service): auto-rotate annually, no custom policies\n\u2022 Customer-managed: full control, custom key policies, control rotation\n\u2022 AWS-owned: no visibility\n\nEnvelope encryption: KMS generates data key \u2192 you encrypt data locally with data key \u2192 store encrypted data key alongside encrypted data. KMS never sees your plaintext data.\n\nSSE-KMS for S3: every GetObject triggers a KMS Decrypt call, logged in CloudTrail. Full audit trail of every object access.","tip":{"type":"warn","text":"Disabling a KMS key makes encrypted data inaccessible \u2014 does NOT delete data. Re-enabling restores access. Scheduling deletion (7-30 day wait) is PERMANENT. Data encrypted with deleted key is unrecoverable."}},{"heading":"Secrets Manager","body":"Stores and automatically rotates secrets (DB passwords, API keys, OAuth tokens).\n\nAuto-rotation: Lambda function (AWS provides pre-built for RDS, Redshift, DocumentDB). Lambda creates new secret, updates DB, marks old version deprecated. Applications get new credentials automatically on next retrieval.\n\nCost: ~$0.40/secret/month + $0.05 per 10,000 API calls.","tip":{"type":"tip","text":"Parameter Store = encrypted config, NO auto-rotation. Secrets Manager = auto-rotating secrets, built-in rotation for common databases. For RDS passwords that must rotate every 30 days \u2192 Secrets Manager."}}]},{"id":"4-3","title":"Threat Detection Services","intro":"AWS provides a layered set of threat detection services. Each has a specific scope \u2014 knowing what each service DOES and DOES NOT detect is critical for the exam.","sections":[{"heading":"GuardDuty, Inspector, Macie","body":"GuardDuty: ML threat detection analyzing VPC Flow Logs + CloudTrail + DNS logs. No agents. Findings to EventBridge. Does NOT analyze application logs or payloads.\nKey findings: MaliciousIPCaller, CryptoCurrency/BitcoinTool, C&CActivity, CloudTrailLoggingDisabled.\n\nInspector: scans EC2 + ECR for software CVEs and network reachability. Requires SSM Agent on EC2. Risk-scored findings.\n\nMacie: finds sensitive data (PII, credentials, financial) in S3 using ML. Scans bucket policies for misconfigurations.","tip":{"type":"tip","text":"GuardDuty detects BEHAVIORAL threats using metadata. Inspector finds VULNERABILITIES in your software. Macie finds SENSITIVE DATA in S3. Three very different things."}},{"heading":"WAF and Shield","body":"WAF: Layer 7 firewall for ALB, CloudFront, API Gateway. Protects from SQLi, XSS, rate limiting, geo-blocking, OWASP Top 10. Web ACLs with Allow/Block/Count rules. Rate-based rules auto-block IPs exceeding thresholds.\n\nShield Standard: free, automatic, always-on DDoS protection for all AWS resources.\nShield Advanced: $3,000/month. 24/7 DDoS Response Team access, enhanced detection, WAF fee waiver, cost protection during DDoS events.","tip":{"type":"tip","text":"WAF = application layer (Layer 7) filtering. Shield = DDoS (volumetric) protection. Shield Advanced adds expert human support. Often used together for defense in depth."}}]}]},{"id":5,"color":"#6366f1","short":"Networking","title":"Networking & Content Delivery","weight":"18%","services":"VPC \u00b7 Route 53 \u00b7 CloudFront \u00b7 ELB \u00b7 Transit Gateway","overview":"Domain 5 covers VPC architecture, connectivity options, and content delivery. Security Groups vs NACLs and hybrid connectivity are consistently high-frequency exam topics.","chapters":[{"id":"5-1","title":"VPC Fundamentals","intro":"A VPC is your logically isolated network in AWS. Understanding traffic flow within and between VPCs is foundational to every CloudOps task.","sections":[{"heading":"Subnets, routing, and internet access","body":"Public subnet: route table has 0.0.0.0/0 \u2192 Internet Gateway. Instances with public IPs can communicate with internet.\n\nPrivate subnet: no IGW route. Cannot receive inbound internet connections. For outbound internet \u2192 NAT Gateway in public subnet (route 0.0.0.0/0 \u2192 NAT GW from private subnet).\n\nNAT Gateway: managed, highly available within an AZ. Must be in PUBLIC subnet. Allows outbound only \u2014 blocks all unsolicited inbound connections.\n\nInternet Gateway: VPC-level resource. Routes traffic between VPC and internet. Stateless."},{"heading":"Security Groups vs NACLs","body":"Security Groups (instance-level):\n\u2022 Stateful \u2014 return traffic automatically allowed\n\u2022 Allow rules ONLY\n\u2022 All rules evaluated\n\u2022 Default: deny all inbound, allow all outbound\n\nNetwork ACLs (subnet-level):\n\u2022 Stateless \u2014 must explicitly allow both directions\n\u2022 Allow AND deny rules\n\u2022 Rules evaluated in ascending number order \u2014 first match wins\n\u2022 Default: allow all inbound and outbound\n\nFor traffic to flow: BOTH NACL and SG must allow it.","tip":{"type":"warn","text":"STATEFUL (SG) vs STATELESS (NACL) is the #1 networking exam concept. If you allow inbound 443 in an SG, response is auto-allowed. In a NACL, you must also allow outbound to ephemeral port range (1024-65535)."}},{"heading":"VPC connectivity","body":"VPC Peering: private, point-to-point, NOT transitive (A\u2192B and B\u2192C \u2260 A\u2192C). Non-overlapping CIDRs required. Cross-account and cross-region.\n\nTransit Gateway: hub-and-spoke. Supports transitive routing. Connects VPCs, VPNs, DX. Use for 5+ VPCs instead of full-mesh peering.\n\nVPC Endpoints:\n\u2022 Gateway (free): S3 and DynamoDB. Adds route to route table.\n\u2022 Interface (paid, PrivateLink): most other services. Creates ENI in subnet."}]},{"id":"5-2","title":"Load Balancers and Hybrid Connectivity","intro":"Choosing the right load balancer and connectivity option for your workload is a recurring exam theme.","sections":[{"heading":"ALB vs NLB","body":"ALB (Layer 7 \u2014 HTTP/HTTPS):\n\u2022 Path-based routing (/api/*, /images/*)\n\u2022 Host-based routing\n\u2022 Lambda targets, IP targets, EC2 targets\n\u2022 Replaces source IP with ALB's IP\n\u2022 Supports WebSockets, HTTP/2\n\nNLB (Layer 4 \u2014 TCP/UDP):\n\u2022 Ultra-low latency (microseconds)\n\u2022 Static Elastic IPs per AZ\n\u2022 Preserves real client source IP\n\u2022 TLS passthrough\n\u2022 Use for non-HTTP protocols, static IPs, source IP requirements","tip":{"type":"tip","text":"ALB = HTTP, path/host routing, replaces source IP. NLB = TCP/UDP, ultra-low latency, static EIPs, preserves source IP. Pick based on protocol and whether you need static IPs."}},{"heading":"Site-to-Site VPN vs Direct Connect","body":"Site-to-Site VPN:\n\u2022 IPSec tunnel over public internet\n\u2022 Setup: hours\n\u2022 Bandwidth: up to ~1.25 Gbps per tunnel\n\u2022 Latency: variable (internet)\n\u2022 Cost: low ($0.05/hour)\n\u2022 Encrypted by default\n\nAWS Direct Connect:\n\u2022 Dedicated private fiber connection\n\u2022 Setup: weeks to months\n\u2022 Bandwidth: 1-100 Gbps\n\u2022 Latency: consistent and low\n\u2022 Cost: higher\n\u2022 NOT encrypted by default \u2014 add VPN overlay for encryption","tip":{"type":"warn","text":"Direct Connect is PRIVATE but NOT ENCRYPTED. For PHI, financial data, or any regulated data requiring encryption in transit over DX \u2192 configure IPSec VPN tunnel over the DX connection."}}]}]},{"id":6,"color":"#22c55e","short":"Cost & Perf","title":"Cost & Performance Optimization","weight":"12%","services":"Cost Explorer \u00b7 Trusted Advisor \u00b7 Compute Optimizer \u00b7 Savings Plans","overview":"Domain 6 covers controlling AWS spending and ensuring workloads perform efficiently. While the smallest domain at 12%, cost optimization questions appear embedded throughout all other domains.","chapters":[{"id":"6-1","title":"Cost Management Tools","intro":"AWS provides several tools to understand, monitor, and reduce costs. Knowing which tool answers which question is the key skill.","sections":[{"heading":"Cost Explorer, Budgets, CUR","body":"Cost Explorer: visualize spend by service/account/region/tag, forecast 12 months, RI/SP recommendations. Best for trend analysis and forecasting.\n\nAWS Budgets: set cost/usage thresholds and get notified. Budget Actions can automatically apply IAM policies or SCPs to restrict spending. Not just notification \u2014 can take enforcement action.\n\nCost and Usage Report (CUR): most granular billing data, line-item level, hourly frequency, delivered to S3. Query with Athena for complex analysis. Best for custom chargeback and detailed cost attribution.","tip":{"type":"tip","text":"Cost Explorer = visualization and forecasting. Budgets = alerting and automated enforcement. CUR = raw data, most granular, query with Athena."}},{"heading":"Trusted Advisor and Compute Optimizer","body":"Trusted Advisor: 5 categories \u2014 Cost Optimization, Security, Performance, Fault Tolerance, Service Limits. 6 basic checks free; full 115+ checks require Business or Enterprise support plan.\n\nCost optimization checks: idle load balancers, underutilized EC2, unused Elastic IPs, unattached EBS volumes, RI optimization.\n\nCompute Optimizer: ML-powered right-sizing for EC2, Auto Scaling groups, EBS volumes, Lambda, ECS on Fargate. Analyzes 14 days of CloudWatch metrics. Enable detailed monitoring for better recommendations.","tip":{"type":"warn","text":"Full Trusted Advisor access (including cost optimization checks) requires Business or Enterprise support plan. All accounts get only 6 basic checks for free."}}]},{"id":"6-2","title":"EC2 Pricing Models","intro":"Choosing the right pricing model is one of the most impactful cost optimization decisions for EC2 workloads.","sections":[{"heading":"Reserved Instances and Savings Plans","body":"Reserved Instances (RIs): commit to specific instance type, region, OS, tenancy for 1 or 3 years. Up to 72% discount. Standard RIs can be sold on RI Marketplace. Convertible RIs can be exchanged for different types.\n\nSavings Plans: commit to $/hour spend across compute for 1-3 years. More flexible:\n\u2022 Compute SP (most flex): EC2 any type/region/OS, Fargate, Lambda \u2014 up to 66% discount\n\u2022 EC2 Instance SP: specific family/region \u2014 up to 72%\n\nFor new commitments, Savings Plans are generally preferred for their flexibility.","tip":{"type":"tip","text":"Savings Plans apply automatically to any matching usage without specifying exact instance types. RIs require matching exact instance attributes. Savings Plans are recommended for most new purchasing decisions."}},{"heading":"Spot Instances","body":"Up to 90% discount. AWS can interrupt with 2-minute notice when capacity is needed.\n\nIdeal for: batch processing, CI/CD, data analytics, HPC, containerized stateless workloads, anything fault-tolerant.\n\nNEVER use for: databases, stateful applications, anything intolerant of interruption.\n\nSpot Fleet / Auto Scaling mixed instance policies: spread across multiple pools (instance types + AZs) to reduce interruption probability. Diversification is the key risk mitigation strategy.","tip":{"type":"warn","text":"2-minute interruption notice is delivered via EC2 instance metadata (/latest/meta-data/spot/termination-time) AND EventBridge. Use lifecycle hooks or draining to gracefully handle interruptions."}}]}]}],"FLASHCARDS":[{"id":"fc1","d":1,"term":"CloudWatch Alarm States","def":"OK \u2192 ALARM \u2192 INSUFFICIENT_DATA. OK = within threshold. ALARM = breached, triggers actions. INSUFFICIENT_DATA = not enough data points yet (common at startup)."},{"id":"fc2","d":1,"term":"CloudWatch Agent","def":"Must be MANUALLY installed on EC2 to collect memory, disk, swap, and custom metrics. CPU, network, and status checks available WITHOUT the agent from the hypervisor."},{"id":"fc3","d":1,"term":"CloudWatch Logs Insights","def":"SQL-like query engine for CloudWatch Log Groups. Query multiple log groups simultaneously. Supports aggregation, filtering, and time-series visualization."},{"id":"fc4","d":1,"term":"CloudTrail vs Config","def":"CloudTrail: WHO made API calls (detective \u2014 activity log). Config: WHAT changed in resource configurations (auditor \u2014 compliance). Use both together for full coverage."},{"id":"fc5","d":1,"term":"Config Rule Remediation","def":"When Config Rule marks NON_COMPLIANT \u2192 SSM Automation document triggered automatically to fix the resource. Can be automatic (immediate) or manual (click to trigger)."},{"id":"fc6","d":1,"term":"EventBridge Rule","def":"Pattern-matches events from an event bus and routes to targets: Lambda, SNS, SQS, SSM Automation, Step Functions, EC2 Run Command, Kinesis, API destinations."},{"id":"fc7","d":1,"term":"Composite Alarm","def":"Combines multiple CloudWatch alarms with AND/OR logic. Reduces alert noise by only firing when a specific combination of conditions is simultaneously true."},{"id":"fc8","d":1,"term":"Metric Filter","def":"Extracts custom metric data from CloudWatch Log events matching a pattern. Creates a custom metric (e.g. ERROR count/min) that CloudWatch Alarms can monitor."},{"id":"fc9","d":1,"term":"SSM Session Manager","def":"Shell access to EC2 with NO open inbound ports, NO SSH keys, NO bastion host. Requires SSM Agent + IAM role with AmazonSSMManagedInstanceCore. Session logging available."},{"id":"fc10","d":1,"term":"CloudWatch detailed monitoring","def":"Increases EC2 metric frequency from 5 minutes to 1 minute. Does NOT add new metric types. Memory and disk still require CloudWatch Agent regardless of monitoring setting."},{"id":"fc11","d":2,"term":"RTO","def":"Recovery Time Objective \u2014 max acceptable time a system can be DOWN after disaster. Set by business, not engineers. Shorter RTO = more expensive architecture."},{"id":"fc12","d":2,"term":"RPO","def":"Recovery Point Objective \u2014 max acceptable DATA LOSS in time. Determines minimum backup frequency. Shorter RPO = more frequent backups or synchronous replication."},{"id":"fc13","d":2,"term":"Pilot Light DR","def":"Minimal critical core (usually DB) runs continuously in DR region. Scale up web/app tiers on disaster. RTO: minutes\u2013hours. Cost: $$. Like the always-burning gas furnace pilot flame."},{"id":"fc14","d":2,"term":"RDS Multi-AZ","def":"Synchronous standby in another AZ. Automatic failover 60\u2013120 seconds. DNS CNAME flips to standby. NOT accessible for reads. App must use DNS endpoint, not IP."},{"id":"fc15","d":2,"term":"RDS Read Replica","def":"Asynchronous read-only copy. Same AZ, different AZ, or cross-region. For READ traffic only. MANUALLY promoted \u2014 not automatic failover. Possible replication lag."},{"id":"fc16","d":2,"term":"AWS Backup Vault Lock","def":"WORM protection. Governance mode: IAM permissions can remove. Compliance mode: permanent after 72hr cool-off \u2014 not even root can remove. For strict regulatory requirements."},{"id":"fc17","d":2,"term":"S3 Cross-Region Replication","def":"Asynchronous replication of S3 objects to another region. Versioning must be enabled on BOTH source and destination buckets. Does not replicate existing objects (only new ones after setup)."},{"id":"fc18","d":2,"term":"EBS Fast Snapshot Restore","def":"Eliminates initialization latency when restoring from snapshots. Without FSR, blocks read from S3 on first access (slow I/O). FSR pre-warms all blocks for immediate full performance."},{"id":"fc19","d":2,"term":"DynamoDB PITR","def":"Point-in-Time Recovery. Restore to any second within the last 35 days. Continuously backs up. Protects against accidental writes, deletes, or table corruption."},{"id":"fc20","d":2,"term":"Aurora vs RDS HA","def":"RDS Multi-AZ: 2 copies (primary + standby, standby can't serve reads). Aurora: 6 copies across 3 AZs, up to 15 replicas that CAN serve reads AND auto-promote as writer."},{"id":"fc21","d":3,"term":"CloudFormation required section","def":"ONLY Resources is required. Parameters, Mappings, Conditions, Outputs, Description, and AWSTemplateFormatVersion are all optional. A valid template can be just a Resources section."},{"id":"fc22","d":3,"term":"CloudFormation Change Set","def":"Preview what changes CloudFormation will make BEFORE executing. Shows add/modify/replace (replace = delete then recreate). Does NOT auto-execute \u2014 review then decide."},{"id":"fc23","d":3,"term":"CloudFormation Drift","def":"Identifies resources changed OUTSIDE CloudFormation (console, CLI). Detection is manual/scheduled \u2014 NOT automatic. Does NOT fix drift \u2014 only reports it."},{"id":"fc24","d":3,"term":"SSM Parameter Store vs Secrets Manager","def":"Parameter Store: config values, free tier, NO auto-rotation. Secrets Manager: secrets with BUILT-IN auto-rotation (~$0.40/month). DB passwords needing rotation \u2192 Secrets Manager."},{"id":"fc25","d":3,"term":"Immutable vs Blue/Green","def":"Immutable: new ASG within same environment (same ELB, same URL). Blue/Green: completely separate environment with different URL. Blue/Green allows parallel testing before cutover."},{"id":"fc26","d":3,"term":"CloudFormation StackSets","def":"Deploy stacks to multiple accounts/regions in one operation. With Organizations integration, automatically targets new accounts in OUs. Track status of each stack instance."},{"id":"fc27","d":3,"term":"DeletionPolicy: Snapshot","def":"CloudFormation creates a snapshot before deleting the resource. Supported for: RDS DB instances, Aurora clusters, ElastiCache clusters, Neptune. Safety net on stack deletion."},{"id":"fc28","d":3,"term":"SSM Automation aws:approve","def":"Pauses SSM Automation workflow and sends SNS notification requesting approval. Workflow resumes ONLY after the required number of approvals within the timeout period."},{"id":"fc29","d":3,"term":"Canary deployment","def":"Route small % (5-10%) to new version first. Monitor metrics and alarms. Shift 100% if healthy. Auto-rollback if alarms fire. CodeDeploy natively supports for Lambda and ECS."},{"id":"fc30","d":3,"term":"UPDATE_ROLLBACK_FAILED","def":"CloudFormation rollback itself failed. Fix with ContinueUpdateRollback \u2014 specify resources in ResourcesToSkip to bypass them. Complete rollback, then fix skipped resources manually."},{"id":"fc31","d":4,"term":"IAM Policy evaluation order","def":"1. Explicit DENY anywhere = denied (always wins, no exceptions). 2. Explicit ALLOW = granted. 3. No explicit allow = implicitly denied. Any policy can deny; at least one must allow."},{"id":"fc32","d":4,"term":"IAM Permission Boundary","def":"Defines MAXIMUM permissions for an IAM entity. Does NOT grant permissions \u2014 only limits them. Effective permissions = intersection of boundary AND attached identity policies."},{"id":"fc33","d":4,"term":"Service Control Policy (SCP)","def":"AWS Organizations guardrail. Maximum permissions for all principals in member accounts. ONLY restricts \u2014 never grants. Applies to ALL principals including root of member accounts."},{"id":"fc34","d":4,"term":"KMS key types","def":"AWS-managed (aws/service): auto-rotate, no custom policies. Customer-managed: full control, custom key policies, control rotation. AWS-owned: no visibility, no control."},{"id":"fc35","d":4,"term":"Amazon GuardDuty","def":"ML threat detection analyzing VPC Flow Logs + CloudTrail + DNS logs. No agents. Findings to EventBridge. Does NOT analyze application logs or packet payloads."},{"id":"fc36","d":4,"term":"AWS WAF","def":"Layer 7 firewall for ALB, CloudFront, API Gateway. Protects from SQLi, XSS, rate limiting, geo-blocking. Web ACLs with Allow/Block/Count rules. Rate-based rules auto-block."},{"id":"fc37","d":4,"term":"Shield Standard vs Advanced","def":"Standard: free, automatic, always-on DDoS. Advanced: $3K/month, 24/7 DRT access, enhanced detection, WAF fee waiver, financial protection during DDoS attacks."},{"id":"fc38","d":4,"term":"Envelope Encryption","def":"KMS generates data key \u2192 you encrypt data locally with data key \u2192 store encrypted data key with encrypted data. KMS never sees your plaintext data \u2014 only the data key."},{"id":"fc39","d":4,"term":"aws:MultiFactorAuthPresent","def":"IAM condition key = true when request authenticated using MFA. Use to require MFA for sensitive operations: deleting production resources, accessing sensitive data, IAM changes."},{"id":"fc40","d":4,"term":"IAM Access Analyzer","def":"Identifies resources (S3, IAM roles, KMS keys, Lambda, SQS) shared with external principals outside your account/org. Generates findings for unintended external access."},{"id":"fc41","d":5,"term":"Security Group vs NACL","def":"SG: stateful (return auto-allowed), instance-level, allow only, all rules evaluated. NACL: stateless (explicit both ways), subnet-level, allow+deny, rules in order first-match-wins."},{"id":"fc42","d":5,"term":"NAT Gateway","def":"Allows private subnet outbound internet access only \u2014 blocks all unsolicited inbound. Managed, HA within AZ. Must be in PUBLIC subnet. Route private subnet 0.0.0.0/0 \u2192 NAT GW."},{"id":"fc43","d":5,"term":"VPC Peering","def":"Private connectivity between two VPCs. NOT transitive (A\u2192B, B\u2192C \u2260 A\u2192C). Non-overlapping CIDRs required. Works cross-account and cross-region. Routes needed in BOTH VPCs."},{"id":"fc44","d":5,"term":"Transit Gateway","def":"Hub-and-spoke model. Connects VPCs, VPNs, DX centrally. Supports transitive routing (unlike VPC Peering). Use for 5+ VPCs instead of n*(n-1)/2 peering connections."},{"id":"fc45","d":5,"term":"ALB vs NLB","def":"ALB: Layer 7 (HTTP/S), path/host routing, replaces source IP, Lambda targets. NLB: Layer 4 (TCP/UDP), ultra-low latency, static Elastic IPs per AZ, preserves source IP."},{"id":"fc46","d":5,"term":"Direct Connect encryption","def":"DX is PRIVATE but NOT ENCRYPTED by default. To encrypt data over DX \u2192 configure IPSec VPN tunnel on top. DX provides bandwidth + consistency; VPN provides encryption."},{"id":"fc47","d":5,"term":"VPC Endpoints","def":"Gateway endpoint (free): S3 and DynamoDB, works via route table. Interface endpoint (paid, PrivateLink): most other AWS services, creates ENI in your subnet. Both keep traffic within AWS."},{"id":"fc48","d":5,"term":"Route 53 Failover routing","def":"Health-check-based automatic failover. If primary endpoint unhealthy, auto-routes to standby. Health checkers originate from AWS IP ranges \u2014 ensure SG allows inbound from those ranges."},{"id":"fc49","d":6,"term":"Savings Plans vs RIs","def":"Both discount for commitment. Savings Plans: flexible $/hr spend (apply to EC2/Fargate/Lambda any type/region). RIs: specific instance type/AZ/OS. Savings Plans generally preferred for new commitments."},{"id":"fc50","d":6,"term":"Spot Instances","def":"Up to 90% discount. 2-minute interruption notice. Use for: batch, CI/CD, stateless workers. NEVER for: databases, stateful apps, anything intolerant of interruption."},{"id":"fc51","d":6,"term":"Compute Optimizer","def":"ML right-sizing for EC2, ASGs, EBS volumes, Lambda, ECS on Fargate. Analyzes 14 days of CloudWatch metrics. Enable detailed monitoring for better EC2 recommendations."},{"id":"fc52","d":6,"term":"Trusted Advisor access levels","def":"All accounts: 6 basic security checks free. Business or Enterprise support: full 115+ checks including all cost optimization, performance, and fault tolerance checks."},{"id":"fc53","d":6,"term":"S3 storage classes","def":"Standard \u2192 Standard-IA (30-day min, retrieval fee) \u2192 One Zone-IA \u2192 Intelligent-Tiering \u2192 Glacier Instant (90-day min) \u2192 Glacier Flexible (90-day) \u2192 Deep Archive (180-day, cheapest)."},{"id":"fc54","d":6,"term":"gp2 vs gp3 EBS","def":"gp3: ~20% cheaper than gp2, IOPS configured independently of size. gp2: IOPS tied to size (3 IOPS/GB, need 5TB for 15K IOPS). Migrate to gp3 for immediate cost savings."},{"id":"fc55","d":6,"term":"Cost Allocation Tags","def":"Tag resources with key-value pairs (Team, Project, Environment). Activate in Billing Console. Tagged costs appear in Cost Explorer and CUR for chargeback, showback, and budget allocation."},{"id":"fc56","d":6,"term":"S3 Intelligent-Tiering","def":"Auto-moves objects between tiers based on access patterns. No retrieval fees. Small per-object monitoring fee. Ideal for data with unknown or unpredictable access patterns."}],"QUIZ":[{"id":"q1","d":1,"q":"You need to collect memory utilization from 50 EC2 instances and trigger an alarm when average memory exceeds 85%. What must you do FIRST?","opts":["Enable detailed monitoring on EC2","Install the CloudWatch Agent on each instance","Create a CloudWatch Logs subscription filter","Configure VPC Flow Logs"],"correct":1,"explain":"Memory metrics are not available in CloudWatch by default. The CloudWatch Agent must be installed to push memory, disk, and custom metrics. Detailed monitoring only increases default metric frequency from 5 min to 1 min \u2014 it adds no new metric types."},{"id":"q2","d":1,"q":"An audit requires determining who deleted an S3 bucket last Thursday and from which IP address. Which service provides this?","opts":["AWS Config \u2014 resource configuration timeline","VPC Flow Logs \u2014 network traffic analysis","AWS CloudTrail \u2014 API call history","CloudWatch Logs \u2014 application logs"],"correct":2,"explain":"CloudTrail records API calls including DeleteBucket, the IAM identity, source IP, and timestamp. Config shows the bucket was deleted but does not capture WHO made the API call or the source IP."},{"id":"q3","d":1,"q":"A Config Rule flags EC2 instances as NON_COMPLIANT because they lack detailed monitoring. You want automatic remediation without manual intervention. What is the correct architecture?","opts":["Config Rule \u2192 SNS \u2192 email admin","Config Rule \u2192 SSM Automation (AWS-EnableEC2DetailedMonitoring)","Config Rule \u2192 Lambda \u2192 create CloudWatch alarm","CloudTrail \u2192 EventBridge \u2192 SNS"],"correct":1,"explain":"Config Rules support automatic remediation via SSM Automation documents. The AWS-EnableEC2DetailedMonitoring document enables detailed monitoring automatically on non-compliant instances without any manual action."},{"id":"q4","d":1,"q":"A CloudWatch alarm has been in INSUFFICIENT_DATA state for 20 minutes after the EC2 instance launched. What is the most likely cause?","opts":["Metric threshold is set too high","Not enough data points published during the evaluation period","IAM role lacks cloudwatch:GetMetricData permission","EC2 instance is in a stopped state"],"correct":1,"explain":"INSUFFICIENT_DATA means there are not enough metric data points to evaluate the alarm. Very common at startup \u2014 the alarm needs time to collect enough data points to evaluate the configured M-of-N condition."},{"id":"q5","d":1,"q":"You want a SINGLE notification when BOTH high CPU AND high memory simultaneously occur on an EC2 instance. Which CloudWatch feature achieves this?","opts":["CloudWatch Alarm with two metrics configured","CloudWatch Composite Alarm with AND condition","CloudWatch Logs Insights query","EventBridge scheduled rule"],"correct":1,"explain":"Composite Alarms combine multiple alarms using AND/OR logic. This prevents alert fatigue by only firing when a specific combination of conditions is simultaneously true \u2014 not when either condition independently fires."},{"id":"q6","d":1,"q":"An EventBridge rule is not firing even though matching events ARE occurring. What is the MOST LIKELY cause?","opts":["EventBridge is not enabled in this AWS region","The event pattern syntax is incorrect or does not match the actual event structure","CloudTrail is not enabled in this region","The target Lambda function has an error"],"correct":1,"explain":"The most common reason EventBridge rules fail to fire is an incorrect event pattern. Test the pattern against a sample event in the EventBridge console. Even subtle mismatches (wrong field names, wrong value types) prevent matching."},{"id":"q7","d":2,"q":"A company has RTO = 4 hours and RPO = 1 hour. They want the MOST COST-EFFECTIVE DR solution.","opts":["Multi-Site Active/Active across two regions","Warm Standby with scaled-down replica","Backup & Restore with hourly S3 backups and documented restore runbook","Pilot Light with core services running in DR"],"correct":2,"explain":"RPO of 1 hour requires hourly backups. RTO of 4 hours allows time to restore from backup. Backup & Restore is the cheapest strategy that satisfies these relaxed requirements \u2014 no need for any always-running DR infrastructure."},{"id":"q8","d":2,"q":"Your RDS Multi-AZ instance failed over. Application servers cannot reconnect after failover. What is MOST LIKELY the cause?","opts":["Database password was automatically rotated during failover","Application is using the instance endpoint instead of the DNS endpoint","New primary is in a different region","Multi-AZ requires manual DNS record updates"],"correct":1,"explain":"RDS Multi-AZ failover flips the CNAME of the RDS DNS endpoint to the standby. If the application hardcodes the instance IP or uses the instance-specific endpoint rather than the DNS endpoint, it will not connect to the new primary."},{"id":"q9","d":2,"q":"You need to replicate an RDS MySQL database to another region for DR with a few minutes of acceptable lag. What do you configure?","opts":["Multi-AZ deployment in the DR region","Cross-region Read Replica","RDS automated backup with cross-region copy","AWS Database Migration Service"],"correct":1,"explain":"Cross-region Read Replicas use asynchronous replication to maintain a copy of the database in another region. They can be promoted to a standalone database if the primary region fails. Multi-AZ operates within a single region only."},{"id":"q10","d":2,"q":"AWS Backup Vault Lock is enabled in COMPLIANCE mode. Who can modify or delete the lock after the cool-off period?","opts":["Nobody \u2014 compliance mode is permanent after cool-off","AWS root account only","Users with appropriate IAM permissions","AWS Support can override with case escalation"],"correct":0,"explain":"Compliance mode Vault Lock is truly permanent after the 72-hour cool-off period. No one \u2014 not even the AWS root account or AWS Support \u2014 can modify or delete it. This is intentional for strict regulatory compliance requirements."},{"id":"q11","d":3,"q":"Which sections are REQUIRED in an AWS CloudFormation template?","opts":["AWSTemplateFormatVersion, Resources, and Outputs","Resources only","Parameters, Resources, and Outputs","AWSTemplateFormatVersion and Resources"],"correct":1,"explain":"Only the Resources section is required. All other sections are optional. A valid template can consist entirely of just a Resources section with at least one resource defined."},{"id":"q12","d":3,"q":"You need to run a shell command on 300 EC2 instances across 3 regions simultaneously without opening any inbound ports. Which SSM feature?","opts":["SSM Session Manager \u2014 open individual sessions","SSM Run Command with AWS-RunShellScript","SSM State Manager with custom association","SSM Automation with multi-step runbook"],"correct":1,"explain":"SSM Run Command executes documents on multiple instances simultaneously without open inbound ports or SSH keys. Target by instance ID, tag, or resource group. Results are logged to CloudWatch or S3."},{"id":"q13","d":3,"q":"Your team requires zero downtime with the ability to rollback within 30 seconds if errors are detected. Which deployment strategy BEST meets this?","opts":["Rolling with 20% batch size","All-at-once with backup AMI","Blue/Green with Route 53 weighted routing","Rolling with additional batch"],"correct":2,"explain":"Blue/Green runs parallel environments. Traffic shifts via Route 53 or ELB. Rollback is near-instant by shifting traffic back to the original (blue) environment. No other strategy achieves 30-second rollback reliably."},{"id":"q14","d":3,"q":"A CloudFormation stack update fails during execution. What happens by default?","opts":["Stack remains in a partially updated state","CloudFormation automatically rolls back to last known good state","CloudFormation pauses and waits for manual intervention","The entire stack is deleted"],"correct":1,"explain":"By default, if a CloudFormation stack update fails, CloudFormation automatically rolls back all changes to the last stable state. Use --disable-rollback to prevent this behavior for debugging purposes."},{"id":"q15","d":3,"q":"A CloudFormation Change Set shows Action=Replace for an RDS database resource. What does this mean?","opts":["The database will be updated in-place with the new configuration","The existing database will be DELETED and a new one created \u2014 data will be lost if not backed up","Only the metadata of the database will change","Replace means the same as Modify in CloudFormation context"],"correct":1,"explain":"Replace means the existing resource is deleted and a NEW resource is created with the new configuration. For RDS, this means your database is deleted and recreated \u2014 losing all data unless you have a snapshot. Always check Change Sets before executing updates on stateful resources."},{"id":"q16","d":4,"q":"An IAM policy grants s3:PutObject. An SCP for the account denies s3:PutObject on all S3 resources. A user tries to upload a file. What happens?","opts":["Upload succeeds \u2014 IAM policy allows it","Upload is denied \u2014 the SCP restricts it","Upload succeeds \u2014 IAM policies override SCPs","Depends on whether the user is an administrator"],"correct":1,"explain":"SCPs set the maximum permissions for an account. Even if an IAM policy explicitly allows an action, an SCP restricting that action will deny it. Effective permissions = intersection of SCPs and IAM policies. SCPs always win."},{"id":"q17","d":4,"q":"GuardDuty generates: UnauthorizedAccess:IAMUser/MaliciousIPCaller. What should be your FIRST action?","opts":["Delete the IAM user immediately","Immediately disable or deactivate the compromised IAM access keys","Enable WAF to block the malicious IP address","Review the finding in Security Hub before acting"],"correct":1,"explain":"First priority: stop the bleeding \u2014 disable compromised credentials immediately to prevent further unauthorized access. Deleting the user would destroy the audit trail needed for the investigation. Investigate scope (CloudTrail) and assess damage after containing the incident."},{"id":"q18","d":4,"q":"Which IAM feature limits the maximum permissions an IAM entity can have, regardless of what identity policies are attached?","opts":["IAM Group policy","Permission Boundary","Service Control Policy","Resource-based policy"],"correct":1,"explain":"A Permission Boundary defines the maximum permissions an IAM entity (user or role) can have. Even if the attached identity policies grant broader permissions, the boundary caps what is actually effective."},{"id":"q19","d":4,"q":"An S3 bucket uses SSE-KMS encryption. An IAM user with full S3 access cannot download objects. What is the most likely cause?","opts":["The bucket policy is blocking access","The user lacks kms:Decrypt permission on the KMS key used for encryption","S3 SSE-KMS requires MFA for downloads","The object ACL is denying access"],"correct":1,"explain":"SSE-KMS requires the user to have kms:Decrypt permission on the specific KMS key used to encrypt the objects. Having full S3 access grants S3 API permissions but not KMS permissions \u2014 they must be explicitly granted separately."},{"id":"q20","d":5,"q":"A security team adds an inbound HTTPS (443) allow rule to a Security Group. Do they need an outbound rule for the response traffic?","opts":["Yes \u2014 Security Groups require explicit rules for both directions","No \u2014 Security Groups are stateful; return traffic is automatically allowed","Yes \u2014 only NACLs are stateful","Depends on whether instance is in public or private subnet"],"correct":1,"explain":"Security Groups are stateful. When inbound traffic is allowed, the corresponding response traffic is automatically permitted regardless of outbound rules. NACLs are stateless and require explicit rules for both inbound AND outbound directions."},{"id":"q21","d":5,"q":"You have 15 VPCs needing full mesh connectivity. Managing 105 peering connections is too complex. What is the BEST solution?","opts":["Create a hub VPC with star topology peering","AWS Transit Gateway as central routing hub","VPN connections between each VPC pair","Deploy a network appliance in each VPC"],"correct":1,"explain":"Transit Gateway supports transitive routing, providing full mesh with only 15 TGW attachments instead of 105 peering connections. VPC Peering is NOT transitive \u2014 a star hub VPC will NOT provide full mesh connectivity."},{"id":"q22","d":5,"q":"Direct Connect is configured. Traffic needs to be encrypted. What additional step is required?","opts":["Direct Connect encrypts traffic by default","Configure an IPSec VPN tunnel over the Direct Connect connection","Enable TLS on the Direct Connect virtual interface","No additional step \u2014 AWS encrypts all dedicated connections"],"correct":1,"explain":"Direct Connect is a private connection but does NOT encrypt traffic by default. Configure an IPSec VPN tunnel on top of DX to add encryption. This gives you both DX bandwidth/consistency AND VPN encryption."},{"id":"q23","d":5,"q":"A NACL has rule #100 allowing all traffic and rule #200 denying port 22. Which rule applies to SSH traffic?","opts":["Rule #200 (deny) \u2014 more specific rules take precedence","Rule #100 (allow) \u2014 NACL rules are evaluated in ascending order, first match wins","Both rules apply \u2014 both must allow it","Rule #200 because deny overrides allow in NACLs"],"correct":1,"explain":"NACLs evaluate rules in ascending numerical order. The FIRST matching rule wins and processing stops. Rule #100 (allow all) matches SSH before rule #200 is reached, so SSH is allowed. Order matters \u2014 NACLs are NOT like Security Groups."},{"id":"q24","d":6,"q":"A company runs batch jobs 4 hours nightly that can tolerate interruptions with checkpointing. Which EC2 pricing minimizes cost?","opts":["On-Demand instances","1-year Reserved Instances","Spot Instances with checkpointing","Dedicated Hosts"],"correct":2,"explain":"Spot Instances offer up to 90% discount and are ideal for fault-tolerant batch workloads. With checkpointing, jobs resume after interruption. Reserved Instances are less efficient \u2014 instances run only 4 hours/day (~17% utilization), wasting the committed capacity payment."},{"id":"q25","d":6,"q":"Compute Optimizer recommends downsizing 50 production instances. What is MOST IMPORTANT to verify before making changes?","opts":["AWS account has sufficient Savings Plan coverage","CloudWatch detailed monitoring is enabled","Utilization data covers the full pattern including cyclical or seasonal peaks","All instances have SSM Agent installed"],"correct":2,"explain":"Compute Optimizer uses 14 days of data by default. If workloads have monthly billing cycles, seasonal traffic spikes, or periodic batch processing outside the 14-day window, recommendations may dangerously underestimate peak requirements. Validate over your full traffic cycle before downsizing production."}],"MNEMONICS":[{"concept":"SG vs NACL state","hook":"SG = Swing Door (returns automatically). NACL = No Automatic Come-and-Leave (you must explicitly open both directions)."},{"concept":"RTO vs RPO","hook":"RTO = how long you're DOWN (Recovery Time). RPO = how much DATA you lose (Recovery Point = last save point in a game)."},{"concept":"DR Strategies order","hook":"BackPilWarmMulti \u2192 Backup, Pilot light, Warm standby, Multi-site. Cheapest to priciest, slowest to fastest recovery."},{"concept":"CloudTrail vs Config","hook":"Trail = WHO did WHAT (detective - footprints). Config = WHAT changed (auditor - configuration snapshot)."},{"concept":"Only required CF section","hook":"A recipe MUST have ingredients (Resources). Everything else is garnish - optional."},{"concept":"SSM Session Manager","hook":"No SSH. No keys. No ports. No bastion. Sessions, not SSH."},{"concept":"Spot Instances","hook":"Spot = discount airline seat. They can bump you with 2 minutes notice. Great price, zero guarantees."},{"concept":"GuardDuty data sources","hook":"FTD = Flow logs + Trail + DNS. GuardDuty reads FTD metadata \u2014 not your app logs or packet payloads."},{"concept":"Shield tiers","hook":"Standard = free bouncer. Advanced = $3K/month + SWAT team on speed dial + financial protection."},{"concept":"CloudWatch alarm states","hook":"OKay \u2192 ALARM \u2192 Insufficient. OK is healthy, ALARM is bad, INSUFFICIENT_DATA means we don't know yet."},{"concept":"VPC Peering NOT transitive","hook":"Peering = direct phone call. A calls B and B calls C doesn't let A hear C. Need a conference bridge (Transit Gateway) for that."},{"concept":"Direct Connect NOT encrypted","hook":"DX = private road (no outside eavesdroppers), but cargo isn't locked. Add VPN to lock the cargo."},{"concept":"SCPs cannot grant","hook":"SCPs are speed limiters. They cap how fast you can go. They don't give you a car, fuel, or a license."},{"concept":"Permission Boundary vs SCP","hook":"Boundary = speed limiter on one specific car (one IAM entity). SCP = speed limiters on the entire fleet (all accounts in the OU)."},{"concept":"Multi-AZ vs Read Replica","hook":"Multi-AZ = spare tire (not for driving, just emergencies). Read Replica = carpool lane (shares the load, serves traffic)."},{"concept":"Immutable vs Blue/Green","hook":"Immutable = renovate your house while living in it (same address). Blue/Green = move to a new house, compare, then decide which to keep."},{"concept":"Envelope encryption","hook":"KMS seals a small envelope (data key) that contains the combination to a much bigger safe (your data). KMS never opens the safe itself."},{"concept":"S3 storage tier minimum durations","hook":"Standard-IA = 30 days. Glacier = 90 days. Deep Archive = 180 days. Longer term = cheaper per GB but longer lock-in."}],"SCENARIOS":[{"id":"s1","d":1,"title":"Auto-Remediate Unencrypted S3 Buckets","context":"Your security team requires ALL S3 buckets have default server-side encryption enabled. The environment has 500+ buckets across 3 accounts and developers create new buckets frequently.","requirements":["Detect non-compliant buckets automatically","Remediate without human intervention","Apply across all 3 accounts","Maintain an audit trail of remediations"],"solution":"AWS Config Rule (s3-bucket-server-side-encryption-enabled) deployed via CloudFormation StackSets across all 3 accounts \u2192 automatic remediation via SSM Automation document that enables SSE \u2192 remediation actions logged in SSM Automation execution history \u2192 Config compliance dashboard provides ongoing visibility across all accounts.","services":["AWS Config","CloudFormation StackSets","SSM Automation"],"keyPoints":["Config rules evaluate on resource creation AND configuration changes \u2014 catches new buckets automatically","Automatic remediation runs the SSM document immediately upon non-compliant detection","StackSets with Organizations integration auto-applies the rule to new accounts as they join","SSM Automation execution history serves as the required audit trail"]},{"id":"s2","d":1,"title":"Centralized Log Analysis Across 20 Accounts","context":"A large enterprise has 20 AWS accounts. The security team needs to analyze CloudWatch Logs from all accounts in a central SIEM. New accounts are added monthly.","requirements":["Real-time log streaming","Central collection point","Scales automatically as accounts are added","No agents on instances"],"solution":"Each account: CloudWatch Logs \u2192 Subscription Filter \u2192 Kinesis Data Firehose (cross-account to central security account) \u2192 Splunk HEC or central S3 bucket. CloudFormation StackSets with Organizations integration automatically deploys the subscription filter configuration to new accounts when they join the organization.","services":["CloudWatch Logs","Kinesis Data Firehose","CloudFormation StackSets"],"keyPoints":["Subscription filters provide real-time streaming \u2014 not batch exports with delay","Kinesis Data Firehose natively supports Splunk HEC as a destination","StackSets ensures new accounts get the configuration automatically on join","Cross-account Kinesis delivery requires IAM roles with appropriate trust policies in both accounts"]},{"id":"s3","d":2,"title":"Multi-Region Active/Passive \u2014 Financial App","context":"A financial services company has a trading application in us-east-1. Regulators require RTO < 15 minutes and RPO < 1 minute. The app uses Aurora PostgreSQL and ECS Fargate.","requirements":["RTO < 15 minutes","RPO < 1 minute","Automatic failover detection \u2014 no manual trigger","No data loss on failover"],"solution":"(1) Aurora PostgreSQL Global Database \u2014 continuous replication with typically < 1 second lag across regions. (2) Scaled-down ECS Fargate service running in us-west-2 (warm standby). (3) Route 53 health check on us-east-1 ALB with failover routing to us-west-2 ALB. (4) When health check fails: Route 53 auto-routes traffic to us-west-2, promote Aurora Global secondary to primary (< 1 min), scale up Fargate service. Total time < 15 minutes.","services":["Aurora Global Database","Route 53","ECS Fargate"],"keyPoints":["Aurora Global Database provides < 1 second replication \u2014 satisfies RPO < 1 minute requirement","Route 53 health-check failover routing handles automatic detection and DNS cutover","Warm standby means ECS is already running scaled-down \u2014 scale-up is fast (minutes, not hour)","Aurora Global secondary promotion typically takes under 1 minute"]},{"id":"s4","d":3,"title":"Zero-Downtime Pipeline with Auto-Rollback","context":"An e-commerce company deploys to 100 EC2 instances behind an ALB. Three deployment-related outages in the past year, each costing $50K in lost revenue.","requirements":["Zero downtime during deployments","Automatic rollback within 5 minutes if errors detected","No manual steps in deployment process","Validate with real traffic before full cutover"],"solution":"Blue/Green via CodeDeploy + ALB: (1) CodeDeploy creates new target group (green) alongside existing (blue). (2) Launches new EC2 instances with new code. (3) Runs automated tests against green. (4) Gradually shifts ALB traffic blue\u2192green (canary-style). (5) CodeDeploy monitors CloudWatch alarms. (6) If alarms fire \u2192 automatic rollback (shift all traffic back to blue). Keep blue running for 1 hour after full shift as rollback option.","services":["AWS CodeDeploy","ALB","CloudWatch","EC2 Auto Scaling"],"keyPoints":["Blue/Green keeps both environments running \u2014 zero downtime guaranteed","ALB weighted target groups enable gradual canary-style traffic shifting","CodeDeploy alarm-based automatic rollback requires no human action","Blue environment retention window allows fast rollback even after full traffic shift"]},{"id":"s5","d":4,"title":"Incident Response: Compromised EC2 Instance","context":"GuardDuty generates: CryptoCurrency:EC2/BitcoinTool.B \u2014 an EC2 instance in production is communicating with crypto mining pools. Immediate action required.","requirements":["Isolate instance immediately to stop data exfiltration","Preserve evidence for forensics","Identify the attack vector","Prevent recurrence"],"solution":"(1) ISOLATE: EventBridge rule matching GuardDuty finding \u2192 Lambda \u2192 remove instance from ASG \u2192 replace security group with one allowing ONLY inbound from forensics VPC. (2) PRESERVE: Create EBS snapshot for forensic imaging before any cleanup. (3) INVESTIGATE: CloudTrail (what APIs did this role call?), VPC Flow Logs (all network connections), SSM Session Manager (access isolated instance for memory dump). (4) REMEDIATE: Terminate instance, launch fresh from golden AMI, rotate any secrets the instance's IAM role accessed. (5) PREVENT: Enable Inspector for CVE scanning, SSM Patch Manager to patch missing vulnerabilities.","services":["GuardDuty","EventBridge","Lambda","CloudTrail","SSM","Inspector"],"keyPoints":["Security group change for isolation is reversible \u2014 much safer than terminating immediately","EBS snapshot preserves disk state before any cleanup destroys evidence","CloudTrail shows exactly what the instance/role did during the compromise window","Rotating secrets ensures attackers cannot reuse any credentials they may have stolen"]},{"id":"s6","d":5,"title":"Secure Hybrid Connectivity for Healthcare","context":"A healthcare company is migrating to AWS. An on-premises Oracle database cannot be migrated yet. AWS ECS workloads must access it. Data is PHI requiring encryption in transit and consistent low latency.","requirements":["Private connectivity \u2014 no public internet","Encryption in transit for PHI","< 10ms latency to on-premises database","Minimal attack surface"],"solution":"AWS Direct Connect (1 Gbps dedicated connection) for private, consistent low-latency connectivity \u2192 IPSec VPN tunnel configured over the DX connection for PHI encryption requirement \u2192 Transit Gateway connects the VPC to DX \u2192 Private subnet ECS tasks access on-premises DB via TGW \u2192 Security Groups allow only outbound port 1521 (Oracle) to specific on-premises CIDR range \u2192 NACLs provide additional subnet-level restriction.","services":["Direct Connect","VPN","Transit Gateway","VPC","Security Groups"],"keyPoints":["DX provides private connection (no public internet) with consistent latency \u2014 meets both private and latency requirements","VPN over DX adds encryption \u2014 required for PHI under HIPAA","DX provides consistent throughput unlike internet-based VPN","Security Groups + NACLs limit access to exactly port 1521 to exactly the on-premises DB IP range \u2014 minimal attack surface"]}],"CHEATSHEETS":[{"title":"IAM Policy Evaluation","items":[{"label":"Explicit DENY anywhere","value":"ALWAYS denied \u2014 no exceptions, no overrides"},{"label":"Explicit ALLOW (no deny)","value":"Access granted"},{"label":"No explicit allow","value":"Implicitly denied (default)"},{"label":"SCP restricts + IAM allows","value":"Denied \u2014 SCP wins, effective = intersection"},{"label":"Permission Boundary","value":"Maximum permissions \u2014 actual = boundary \u2229 identity policies"},{"label":"Root in management account","value":"NOT subject to SCPs"},{"label":"Root in member account","value":"IS subject to SCPs"}]},{"title":"DR Strategy Quick Reference","items":[{"label":"Backup & Restore","value":"RTO: Hours | RPO: Hours | Cost: $ | No standby infra"},{"label":"Pilot Light","value":"RTO: Min\u2013Hours | RPO: Minutes | Cost: $$ | Core DB only"},{"label":"Warm Standby","value":"RTO: Minutes | RPO: Sec\u2013Min | Cost: $$$ | Scaled-down all tiers"},{"label":"Multi-Site Active/Active","value":"RTO: Seconds | RPO: ~0 | Cost: $$$$ | Full duplicate"}]},{"title":"Deployment Strategies","items":[{"label":"All at Once","value":"Downtime. Fastest deploy. Rollback = full redeploy."},{"label":"Rolling","value":"No full downtime. Reduced capacity. Slow rollback."},{"label":"Rolling + Batch","value":"No capacity loss. Slow rollback."},{"label":"Immutable","value":"Zero downtime. Instant rollback. 2\u00d7 cost briefly."},{"label":"Blue/Green","value":"Zero downtime. Instant rollback. Full parallel env."},{"label":"Canary","value":"Small % first. Auto-rollback on alarm. Real traffic test."}]},{"title":"S3 Storage Classes","items":[{"label":"Standard","value":"Frequent access. No min. No retrieval fee."},{"label":"Standard-IA","value":"Infrequent. 30-day min. Per-GB retrieval fee."},{"label":"One Zone-IA","value":"Single AZ. 30-day min. Data loss if AZ fails."},{"label":"Intelligent-Tiering","value":"Auto-tier. No retrieval fee. Monitoring fee."},{"label":"Glacier Instant Retrieval","value":"Archive. Milliseconds. 90-day min."},{"label":"Glacier Flexible","value":"Archive. 1\u201312 hours. 90-day min."},{"label":"Deep Archive","value":"Cheapest. 12+ hours. 180-day min."}]},{"title":"CloudWatch: Default vs Agent Metrics","items":[{"label":"Available without agent","value":"CPU, Network In/Out, Disk I/O, Status Checks"},{"label":"Detailed monitoring adds","value":"Same metrics at 1-min frequency (vs 5-min default)"},{"label":"Requires CloudWatch Agent","value":"Memory, Disk Space Used, Swap, Custom App Logs"},{"label":"Key exam trap","value":"Memory utilization ALWAYS requires Agent \u2014 no exceptions"}]},{"title":"Security Group vs NACL","items":[{"label":"Level","value":"SG: Instance (ENI) | NACL: Subnet"},{"label":"State","value":"SG: Stateful (return auto) | NACL: Stateless (explicit both)"},{"label":"Rule types","value":"SG: Allow only | NACL: Allow AND Deny"},{"label":"Evaluation","value":"SG: All rules | NACL: Lowest number first, first match wins"},{"label":"Default behavior","value":"SG: Deny all in, allow all out | NACL: Allow all"}]},{"title":"Load Balancer Comparison","items":[{"label":"ALB","value":"Layer 7, HTTP/S, path/host routing, replaces source IP"},{"label":"NLB","value":"Layer 4, TCP/UDP, static EIPs, preserves source IP"},{"label":"GWLB","value":"Layer 3, transparent bump-in-wire for security appliances"},{"label":"CLB","value":"Legacy \u2014 never use for new designs"}]},{"title":"EC2 Pricing Quick Reference","items":[{"label":"On-Demand","value":"Most flexible, most expensive, no commitment"},{"label":"Reserved Instances","value":"1 or 3 year, specific type/AZ/OS, up to 72% off"},{"label":"Savings Plans","value":"$/hour commitment, flexible (EC2+Fargate+Lambda), up to 66%"},{"label":"Spot Instances","value":"Up to 90% off, 2-min interruption notice, fault-tolerant only"},{"label":"Dedicated Hosts","value":"Physical server, compliance/licensing, most expensive"}]}]};
+
+/* ── STATE ─────────────────────────────────────────────── */
+const SK='soa03v5';
+let ST={fc:{},sessions:[],qa:[],notes:{},theme:'dark'};
+(function(){try{const s=localStorage.getItem(SK);if(s)ST=Object.assign(ST,JSON.parse(s))}catch(e){}}());
+if(ST.theme==='light'){document.body.classList.add('lm');document.getElementById('thbtn').textContent='🌙';document.getElementById('tcm').content='#f5f7fa';}
+
+function save(){try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}}
+
+/* ── NAV ───────────────────────────────────────────────── */
+let cur='home';
+const renders={home:rHome,study:rStudy,flash:rFlash,quiz:rQSetup,track:rTracker,more:rMore};
+function goTab(t){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(tb=>tb.classList.remove('on'));
+  document.getElementById('s-'+t).classList.add('on');
+  document.querySelector(`[data-t="${t}"]`).classList.add('on');
+  cur=t;if(renders[t])renders[t]();
+}
+function toggleTheme(){
+  const l=document.body.classList.toggle('lm');
+  ST.theme=l?'light':'dark';
+  document.getElementById('thbtn').textContent=l?'🌙':'☀️';
+  document.getElementById('tcm').content=l?'#f5f7fa':'#0b0f1c';
+  save();
+}
+
+/* ── HELPERS ───────────────────────────────────────────── */
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+function dc(id){return DATA.DOMAINS.find(d=>d.id===id);}
+function dcc(id){return dc(id)?.color||'#888';}
+function openSht(n){document.getElementById('ov-'+n).classList.add('on');document.getElementById('sh-'+n).classList.add('on');}
+function closeSht(n){document.getElementById('ov-'+n).classList.remove('on');document.getElementById('sh-'+n).classList.remove('on');}
+function tipHtml(tip){
+  if(!tip)return'';
+  const m={t:'💡 EXAM TIP',w:'⚠️ WATCH OUT',p:'⭐ PRO TIP'};
+  return`<div class="tip ${tip.type||'t'}"><div class="tip-lbl">${m[tip.type||'t']||m.t}</div><div class="tip-txt">${esc(tip.text)}</div></div>`;
+}
+
+/* ── HOME ──────────────────────────────────────────────── */
+function rHome(){
+  const tot=DATA.FLASHCARDS.length;
+  const kn=Object.values(ST.fc).filter(v=>v==='known').length;
+  const atts=ST.qa;
+  const avg=atts.length?Math.round(atts.reduce((a,q)=>a+(q.score/q.total)*100,0)/atts.length):null;
+  document.getElementById('h-s').textContent=ST.sessions.length;
+  document.getElementById('h-k').textContent=kn+'/'+tot;
+  const hq=document.getElementById('h-q');
+  hq.textContent=avg!==null?avg+'%':'—';
+  if(avg!==null)hq.style.color=avg>=72?'var(--g)':'var(--a)';
+  const bars=document.getElementById('h-bars');
+  bars.innerHTML=DATA.DOMAINS.map(d=>{
+    const fcs=DATA.FLASHCARDS.filter(f=>f.d===d.id);
+    const k=fcs.filter(f=>(ST.fc[f.id]||'unseen')==='known').length;
+    const p=fcs.length?Math.round(k/fcs.length*100):0;
+    return`<div class="dbr"><div class="dbd" style="background:${d.color}"></div><div class="dbn">${d.short}</div><div style="flex:1;margin:0 8px"><div class="pb"><div class="pbf" style="background:${d.color};width:${p}%"></div></div></div><div class="dbp">${p}%</div><span class="bdg" style="background:${d.color}22;color:${d.color};font-size:9px;margin-left:4px">${d.weight}</span></div>`;
+  }).join('');
+}
+
+/* ── STUDY ─────────────────────────────────────────────── */
+let activeDomain=null;
+function rStudy(){
+  const el=document.getElementById('domain-list');
+  el.innerHTML=DATA.DOMAINS.map(d=>`
+    <div class="dmc" onclick="openDomain(${d.id})">
+      <div class="dmg" style="background:linear-gradient(135deg,${d.color},${d.color}aa)">
+        <div class="dmn">Domain ${d.id} · ${d.weight}</div>
+        <div class="dmt">${d.title}</div>
+        <div class="dms">${d.services}</div>
+        <div class="dmf"><span class="dmtc">${d.chapters.length} chapters</span><span style="color:rgba(255,255,255,.6);font-size:17px">›</span></div>
+      </div>
+    </div>`).join('');
+}
+
+function openDomain(id){
+  const d=dc(id); activeDomain=id;
+  document.getElementById('shd-badge').textContent=`Domain ${d.id} · ${d.weight}`;
+  document.getElementById('shd-badge').style.cssText=`background:${d.color}22;color:${d.color};margin-bottom:6px`;
+  document.getElementById('shd-title').textContent=d.title;
+  document.getElementById('shd-ov').textContent=d.overview;
+  const notes=ST.notes[id]||'';
+  document.getElementById('shd-nl').textContent=notes?'View / Edit My Notes':'Add My Notes';
+  document.getElementById('shd-nb').style.borderColor=d.color;
+  const np=document.getElementById('shd-np');
+  if(notes){np.style.display='block';np.innerHTML=`<div class="card2" style="font-size:12px;color:var(--tx2);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(notes)}</div>`;}
+  else np.style.display='none';
+  document.getElementById('shd-chaps').innerHTML=d.chapters.map(ch=>`
+    <div class="trow" onclick="openChapter('${ch.id}')">
+      <div class="tacc" style="background:${d.color}"></div>
+      <div><div class="tnm">${esc(ch.title)}</div><div class="tpv">${esc(ch.intro.substring(0,65))}…</div></div>
+      <div style="color:var(--tx3);font-size:13px;flex-shrink:0">›</div>
+    </div>`).join('');
+  openSht('d');
+}
+
+function openChapter(id){
+  const d=DATA.DOMAINS.find(d=>d.chapters.some(c=>c.id===id));
+  const ch=d.chapters.find(c=>c.id===id);
+  document.getElementById('shch-t').textContent=ch.title;
+  document.getElementById('shch-i').textContent=ch.intro;
+  let html='';
+  ch.sections.forEach(s=>{
+    html+=`<div class="ch-shd" style="color:${d.color}">${esc(s.heading)}</div>`;
+    const lines=s.body.split('\n');
+    let bodyHtml='';
+    lines.forEach(line=>{
+      if(line.startsWith('• ')){
+        bodyHtml+=`<div class="bullet-r"><div class="bullet-d" style="background:${d.color}"></div><div class="bullet-t">${esc(line.substring(2))}</div></div>`;
+      } else if(line.trim()){
+        bodyHtml+=`<div class="ch-body">${esc(line)}</div>`;
+      }
+    });
+    html+=bodyHtml;
+    if(s.tip) html+=tipHtml(s.tip);
+  });
+  html+='<div style="height:28px"></div>';
+  document.getElementById('shch-b').innerHTML=html;
+  openSht('ch');
+}
+
+function openNotes(){
+  document.getElementById('notes-ta').value=ST.notes[activeDomain]||'';
+  openSht('n');
+}
+function saveNotes(){
+  ST.notes[activeDomain]=document.getElementById('notes-ta').value;
+  save(); closeSht('n'); openDomain(activeDomain);
+}
+
+/* ── FLASHCARDS ────────────────────────────────────────── */
+let flD=null,flS='all';
+function rFlash(){
+  // domain filter pills
+  const dfEl=document.getElementById('fl-df');
+  dfEl.innerHTML=`<div class="pill${flD===null?' on':''}" onclick="setFLD(null)">All</div>`+
+    DATA.DOMAINS.map(d=>`<div class="pill${flD===d.id?' on':''}" style="${flD===d.id?`border-color:${d.color};background:${d.color}22;color:${d.color}`:''}" onclick="setFLD(${d.id})">${d.short}</div>`).join('');
+  // stats
+  const kn=Object.values(ST.fc).filter(v=>v==='known').length;
+  const lr=Object.values(ST.fc).filter(v=>v==='learning').length;
+  const un=DATA.FLASHCARDS.length-kn-lr;
+  document.getElementById('fs-k').textContent=kn;
+  document.getElementById('fs-l').textContent=lr;
+  document.getElementById('fs-u').textContent=un;
+  // filtered list
+  const filt=getFilt();
+  document.getElementById('fl-drill-btn').textContent=`Drill ${filt.length} Card${filt.length!==1?'s':''}`;
+  document.getElementById('fl-drill-btn').disabled=filt.length===0;
+  const el=document.getElementById('fl-list');
+  if(!filt.length){el.innerHTML='<div style="text-align:center;padding:32px;color:var(--tx2);font-size:14px">No cards match — try changing filters</div>';return;}
+  el.innerHTML=filt.map(c=>{
+    const st=ST.fc[c.id]||'unseen';
+    const col=dcc(c.d);
+    const badge=st==='known'?`<span class="bdg" style="background:var(--gb);color:var(--g)">✓</span>`:st==='learning'?`<span class="bdg" style="background:var(--ab);color:var(--a)">↻</span>`:`<span class="bdg" style="background:var(--s2);color:var(--tx3)">●</span>`;
+    return`<div class="fci"><div class="fca" style="background:${col}"></div><div style="flex:1"><div class="fct">${esc(c.term)}</div><div class="fcd">${esc(c.def)}</div></div>${badge}</div>`;
+  }).join('');
+}
+function getFilt(){
+  return DATA.FLASHCARDS.filter(c=>{
+    if(flD!==null&&c.d!==flD)return false;
+    const s=ST.fc[c.id]||'unseen';
+    if(flS==='learning')return s==='learning';
+    if(flS==='unseen')return s==='unseen';
+    return true;
+  });
+}
+function setFLD(id){flD=id;rFlash();}
+function setFLS(s){
+  flS=s;
+  document.querySelectorAll('#fl-sf .pill').forEach(p=>p.classList.toggle('on',p.dataset.s===s));
+  rFlash();
+}
+
+/* ── DRILL ─────────────────────────────────────────────── */
+let dQ=[],dI=0,dFlipped=false;
+function startDrill(){
+  dQ=[...getFilt()];if(!dQ.length)return;
+  dI=0;
+  document.getElementById('dscr').classList.add('on');
+  document.getElementById('d-done').style.display='none';
+  document.getElementById('d-area').style.display='flex';
+  document.getElementById('d-act').style.display='none';
+  document.getElementById('d-skip').style.display='block';
+  showCard();
+}
+function showCard(){
+  if(dI>=dQ.length){showDone();return;}
+  const c=dQ[dI];const col=dcc(c.d);
+  dFlipped=false;
+  document.getElementById('flipper').classList.remove('fp');
+  document.getElementById('cf-f').style.borderTopColor=col;
+  document.getElementById('cf-b').style.borderTopColor=col;
+  document.getElementById('cf-t').textContent=c.term;
+  document.getElementById('cf-d').textContent=c.def;
+  document.getElementById('dp-hint').textContent='Tap card to reveal definition';
+  document.getElementById('d-act').style.display='none';
+  document.getElementById('d-skip').style.display='block';
+  const p=dI/dQ.length*100;
+  document.getElementById('dp-pb').style.width=p+'%';
+  document.getElementById('dp-ctr').textContent=(dI+1)+'/'+dQ.length;
+}
+function flipCard(){
+  dFlipped=!dFlipped;
+  document.getElementById('flipper').classList.toggle('fp',dFlipped);
+  document.getElementById('dp-hint').textContent=dFlipped?'Tap to see term again':'Tap card to reveal definition';
+  if(dFlipped){document.getElementById('d-act').style.display='grid';document.getElementById('d-skip').style.display='none';}
+}
+function markCard(s){
+  ST.fc[dQ[dI].id]=s;save();dI++;showCard();
+}
+function skipCard(){dI++;showCard();}
+function showDone(){
+  document.getElementById('d-area').style.display='none';
+  document.getElementById('d-act').style.display='none';
+  document.getElementById('d-skip').style.display='none';
+  document.getElementById('d-done').style.display='flex';
+  const kn=dQ.filter(c=>(ST.fc[c.id]||'unseen')==='known').length;
+  const p=Math.round(kn/dQ.length*100);
+  document.getElementById('dd-txt').textContent=`${kn} / ${dQ.length} marked as Known`;
+  document.getElementById('dd-pb').style.width=p+'%';
+  rFlash();
+}
+function restartDrill(){
+  document.getElementById('d-done').style.display='none';
+  document.getElementById('d-area').style.display='flex';
+  dI=0;showCard();
+}
+function closeDrill(){
+  document.getElementById('dscr').classList.remove('on');
+  rFlash();
+}
+
+/* ── QUIZ ──────────────────────────────────────────────── */
+let qzD=null,qzQs=[],qzI=0,qzAns=[];
+function rQSetup(){
+  const atts=ST.qa;
+  const past=document.getElementById('qz-past');
+  if(atts.length){
+    past.style.display='block';
+    const avg=Math.round(atts.reduce((a,q)=>a+(q.score/q.total)*100,0)/atts.length);
+    const best=Math.max(...atts.map(q=>Math.round(q.score/q.total*100)));
+    document.getElementById('qz-sg').innerHTML=`
+      <div class="sc"><div class="sv" style="color:${avg>=72?'var(--g)':'var(--a)'}">${avg}%</div><div class="sl">Avg Score</div></div>
+      <div class="sc"><div class="sv" style="color:var(--d1)">${best}%</div><div class="sl">Best Score</div></div>
+      <div class="sc"><div class="sv">${atts.length}</div><div class="sl">Attempts</div></div>`;
+  } else past.style.display='none';
+  const df=document.getElementById('qz-df');
+  df.innerHTML=`<div class="qdfr${qzD===null?' sel':''}" onclick="setQD(null)"><div class="qdfn">All Domains</div><div class="qdfc">${DATA.QUIZ.length}q</div>${qzD===null?'<span style="color:var(--or)">✓</span>':''}</div>`+
+    DATA.DOMAINS.map(d=>{
+      const cnt=DATA.QUIZ.filter(q=>q.d===d.id).length;
+      return`<div class="qdfr${qzD===d.id?' sel':''}" onclick="setQD(${d.id})"><div class="qdfd" style="background:${d.color}"></div><div class="qdfn">${d.short}</div><div class="qdfc">${cnt}q</div>${qzD===d.id?'<span style="color:var(--or)">✓</span>':''}</div>`;
+    }).join('');
+  const cnt=qzD?DATA.QUIZ.filter(q=>q.d===qzD).length:DATA.QUIZ.length;
+  document.getElementById('qz-go').textContent=`Start Quiz — ${cnt} Question${cnt!==1?'s':''}`;
+}
+function setQD(id){qzD=id;rQSetup();}
+function startQuiz(){
+  qzQs=qzD?DATA.QUIZ.filter(q=>q.d===qzD):[...DATA.QUIZ];
+  qzI=0;qzAns=[];
+  document.getElementById('qscr').classList.add('on');
+  renderQ();
+}
+function renderQ(){
+  if(qzI>=qzQs.length){showResults();return;}
+  const q=qzQs[qzI];const col=dcc(q.d);
+  const p=qzI/qzQs.length*100;
+  document.getElementById('qp-pb').style.width=p+'%';
+  document.getElementById('qp-ctr').textContent=(qzI+1)+'/'+qzQs.length;
+  const scrl=document.getElementById('qz-scroll');
+  scrl.innerHTML=`
+    <span class="bdg" style="background:${col}22;color:${col};margin-bottom:13px;display:inline-flex">Domain ${q.d}</span>
+    <div class="qq">${esc(q.q)}</div>
+    ${q.opts.map((o,i)=>`<div class="qopt" id="op-${i}" onclick="pickOpt(${i})"><div class="olet">${String.fromCharCode(65+i)}</div><div class="otxt">${esc(o)}</div></div>`).join('')}
+    <div id="after-ans" style="display:none">
+      <div class="exptog" onclick="toggleExp()"><span id="exp-arr">▼</span> Show Explanation</div>
+      <div id="exp-box" class="expbox" style="display:none"><div class="explbl">💡 Explanation</div><div class="exptxt">${esc(q.explain)}</div></div>
+      <button class="btn bp bbl" onclick="nextQ()">${qzI===qzQs.length-1?'See Results →':'Next Question →'}</button>
+    </div>`;
+  scrl.scrollTop=0;
+}
+let expOpen=false;
+function toggleExp(){
+  expOpen=!expOpen;
+  document.getElementById('exp-box').style.display=expOpen?'block':'none';
+  document.getElementById('exp-arr').textContent=expOpen?'▲':'▼';
+}
+function pickOpt(i){
+  const q=qzQs[qzI];const correct=i===q.correct;
+  qzAns.push({qid:q.id,sel:i,correct});expOpen=false;
+  q.opts.forEach((_,j)=>{
+    const el=document.getElementById('op-'+j);
+    if(!el)return;
+    el.onclick=null;
+    if(j===q.correct)el.classList.add('qc');
+    else if(j===i&&!correct)el.classList.add('qw');
+    else el.classList.add('qd');
+  });
+  document.getElementById('after-ans').style.display='block';
+}
+function nextQ(){qzI++;renderQ();}
+function showResults(){
+  const score=qzAns.filter(a=>a.correct).length;
+  const pct=Math.round(score/qzAns.length*100);
+  const pass=pct>=72;
+  ST.qa.unshift({date:new Date().toISOString(),domain:qzD,score,total:qzAns.length,wrong:qzAns.filter(a=>!a.correct).map(a=>a.qid)});
+  save();
+  const wrong=qzAns.filter(a=>!a.correct).map(a=>({a,q:qzQs.find(q=>q.id===a.qid)})).filter(x=>x.q);
+  const scrl=document.getElementById('qz-scroll');
+  scrl.innerHTML=`
+    <div class="card scard" style="border-top-color:${pass?'var(--g)':'var(--a)'}">
+      <div style="font-size:54px;margin-bottom:7px">${pass?'🎉':'📚'}</div>
+      <div class="snum" style="color:${pass?'var(--g)':'var(--a)'}">${pct}%</div>
+      <div class="ssub">${score} / ${qzAns.length} correct</div>
+      <div class="pb" style="height:8px"><div class="pbf" style="background:${pass?'var(--g)':'var(--a)'};width:${pct}%"></div></div>
+      <div style="margin-top:10px;font-size:13px;color:${pass?'var(--g)':'var(--a)'};font-weight:600">${pass?'Passing score! Great work.':'Need '+(72-pct)+'% more to reach 720/1000'}</div>
+    </div>
+    ${wrong.length?`<div style="font-size:14px;font-weight:700;margin-bottom:11px">Review Missed Questions (${wrong.length})</div>
+    ${wrong.map(({a,q})=>`<div class="wi"><div class="wiq">${esc(q.q)}</div><div class="wiy">✗ You chose: ${esc(q.opts[a.sel])}</div><div class="wic">✓ Correct: ${esc(q.opts[q.correct])}</div><div class="wie">${esc(q.explain)}</div></div>`).join('')}`:'<div style="text-align:center;padding:18px;color:var(--g);font-weight:700">🏆 Perfect score!</div>'}
+    <button class="btn bp bbl" onclick="startQuiz()" style="margin-top:18px;margin-bottom:8px">Try Again</button>
+    <button class="btn bg bbl" onclick="closeQuiz()">Back to Setup</button>
+    <div style="height:36px"></div>`;
+  scrl.scrollTop=0;
+}
+function showQHistory(){
+  const scrl=document.getElementById('qz-scroll');
+  document.getElementById('qscr').classList.add('on');
+  document.getElementById('qp-pb').style.width='0%';
+  document.getElementById('qp-ctr').textContent='History';
+  const atts=ST.qa;
+  scrl.innerHTML=`<div style="font-size:20px;font-weight:800;margin-bottom:15px">Quiz History</div>`+
+    (!atts.length?'<div style="text-align:center;padding:32px;color:var(--tx2);font-size:14px">No attempts yet. Take a quiz!</div>':
+    atts.map(a=>{const p=Math.round(a.score/a.total*100);const pass=p>=72;return`
+      <div class="card" style="margin-bottom:9px;border-left:3px solid ${pass?'var(--g)':'var(--a)'}">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:26px">${pass?'✅':'📖'}</span>
+          <div><div style="font-weight:700;color:${pass?'var(--g)':'var(--a)'}">${p}% — ${a.score}/${a.total}</div>
+          <div style="font-size:11px;color:var(--tx2)">${new Date(a.date).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}${a.domain?` · Domain ${a.domain}`:' · All Domains'}</div></div>
+        </div>
+      </div>`;}).join(''))+
+    `<button class="btn bg bbl" onclick="closeQuiz()" style="margin-top:14px">Back to Setup</button><div style="height:36px"></div>`;
+  scrl.scrollTop=0;
+}
+function closeQuiz(){document.getElementById('qscr').classList.remove('on');rQSetup();}
+
+/* ── TRACKER ───────────────────────────────────────────── */
+let logDoms=[],logConf=3;
+function rTracker(){
+  const now=new Date();
+  const days=['S','M','T','W','T','F','S'];
+  const wg=document.getElementById('wg');
+  wg.innerHTML=days.map((_,i)=>{
+    const d=new Date(now);d.setDate(now.getDate()-now.getDay()+i);
+    const ds=d.toDateString();
+    const std=ST.sessions.some(s=>new Date(s.date).toDateString()===ds);
+    return`<div class="wc"><div class="wd${std?' std':''}"></div><div class="wl">${days[i]}</div></div>`;
+  }).join('');
+  const totMin=ST.sessions.reduce((a,s)=>a+s.mins,0);
+  const hrs=Math.floor(totMin/60),mn=totMin%60;
+  const kn=Object.values(ST.fc).filter(v=>v==='known').length;
+  const atts=ST.qa;
+  const avg=atts.length?Math.round(atts.reduce((a,q)=>a+(q.score/q.total)*100,0)/atts.length):null;
+  document.getElementById('tr-stats').innerHTML=`
+    <div class="sc"><div class="sv" style="font-size:16px">${hrs}h ${mn}m</div><div class="sl">Study Time</div></div>
+    <div class="sc"><div class="sv" style="color:var(--g)">${kn}</div><div class="sl">Cards Known</div></div>
+    <div class="sc"><div class="sv" style="color:${avg!==null&&avg>=72?'var(--g)':'var(--a)'}">${avg!==null?avg+'%':'—'}</div><div class="sl">Quiz Avg</div></div>`;
+  const hist=document.getElementById('sess-hist');
+  if(!ST.sessions.length){hist.innerHTML='<div class="card2" style="text-align:center;padding:24px"><div style="font-size:36px;margin-bottom:10px">📅</div><div style="font-size:14px;font-weight:600;margin-bottom:5px">No sessions yet</div><div style="font-size:12px;color:var(--tx2)">Log your first session above</div></div>';return;}
+  hist.innerHTML='<div class="card" style="padding:0;overflow:hidden">'+ST.sessions.slice(0,25).map((s,i)=>{
+    const d=new Date(s.date);
+    const cc=s.conf>=4?'var(--g)':s.conf>=3?'var(--or)':'var(--a)';
+    const chips=(s.doms||[]).map(id=>`<span class="bdg" style="background:${dcc(id)}22;color:${dcc(id)};font-size:9px">D${id}</span>`).join('');
+    return`${i?'<div class="dv"></div>':''}<div class="si"><div class="sd"><div class="sm">${d.toLocaleDateString('en-US',{month:'short'})}</div><div class="sdn">${d.getDate()}</div></div><div class="sinf"><div class="smin">${s.mins} min</div><div class="cdots">${[1,2,3,4,5].map(n=>`<div class="cdot" style="background:${n<=s.conf?cc:'var(--s3)'}"></div>`).join('')}</div>${chips?`<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">${chips}</div>`:''} ${s.notes?`<div style="font-size:11px;color:var(--tx2);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(s.notes)}</div>`:''}</div></div>`;
+  }).join('')+'</div>';
+}
+function openLog(){
+  logDoms=[];logConf=3;
+  document.getElementById('l-min').value='';
+  document.getElementById('l-nt').value='';
+  document.getElementById('l-dc').innerHTML=DATA.DOMAINS.map(d=>`<div class="dchip" id="ldc-${d.id}" onclick="toggleLD(${d.id})">${d.short}</div>`).join('');
+  document.getElementById('l-cb').innerHTML=[1,2,3,4,5].map(n=>`<button class="cbtn${n===3?' on':''}" id="lcb-${n}" onclick="setLC(${n})">${n}</button>`).join('');
+  document.getElementById('lm').classList.add('on');
+}
+function toggleLD(id){
+  const el=document.getElementById('ldc-'+id);
+  const i=logDoms.indexOf(id);
+  if(i>=0){logDoms.splice(i,1);el.style.cssText='';}
+  else{logDoms.push(id);el.style.cssText=`background:${dcc(id)}33;border-color:${dcc(id)};color:${dcc(id)}`;}
+}
+function setLC(n){
+  logConf=n;
+  document.querySelectorAll('.cbtn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('lcb-'+n).classList.add('on');
+}
+function saveLog(){
+  const mins=parseInt(document.getElementById('l-min').value);
+  if(!mins||isNaN(mins)){alert('Please enter how many minutes you studied.');return;}
+  ST.sessions.unshift({date:new Date().toISOString(),mins,doms:logDoms,conf:logConf,notes:document.getElementById('l-nt').value});
+  save();closeLog();rTracker();
+}
+function closeLog(){document.getElementById('lm').classList.remove('on');}
+function resetAll(){ST={fc:{},sessions:[],qa:[],notes:{},theme:ST.theme};save();rTracker();rHome();rFlash();}
+
+/* ── REFERENCE ─────────────────────────────────────────── */
+let curRef='cs';
+function rMore(){showRef(curRef);}
+function showRef(t){
+  curRef=t;
+  ['cs','mn','sc'].forEach(r=>{
+    document.getElementById('ref-'+r).style.display=r===t?'block':'none';
+    const btn=document.getElementById('rt-'+r);
+    btn.className=r===t?'btn bsm':'btn bsm bs';
+    btn.style.cssText=r===t?'background:var(--or);color:#0a0f1c':'';
+  });
+  if(t==='cs')rCS();
+  else if(t==='mn')rMN();
+  else rSC();
+}
+function rCS(){
+  const el=document.getElementById('ref-cs');
+  el.innerHTML=DATA.CHEATSHEETS.map((cs,ci)=>`
+    <div class="csh">
+      <div class="cshdr" onclick="toggleCS(${ci})">
+        <div class="cstl">${esc(cs.title)}</div>
+        <span class="csarr" id="csa-${ci}">▼</span>
+      </div>
+      <div class="csb" id="csb-${ci}">
+        ${cs.items.map(it=>`<div class="csr"><div class="csrl">${esc(it.label)}</div><div class="csrv">${esc(it.value)}</div></div>`).join('')}
+      </div>
+    </div>`).join('');
+  // open first by default
+  const b0=document.getElementById('csb-0');
+  if(b0){b0.classList.add('on');const a0=document.getElementById('csa-0');if(a0)a0.style.transform='rotate(180deg)';}
+}
+function toggleCS(i){
+  const b=document.getElementById('csb-'+i);const a=document.getElementById('csa-'+i);
+  b.classList.toggle('on');a.style.transform=b.classList.contains('on')?'rotate(180deg)':'';
+}
+function rMN(){
+  document.getElementById('ref-mn').innerHTML=DATA.MNEMONICS.map(m=>`
+    <div class="mc"><div class="mco">${esc(m.concept)}</div><div class="mch">${esc(m.hook)}</div></div>`).join('');
+}
+let scnExpanded={};
+function rSC(){
+  document.getElementById('ref-sc').innerHTML=DATA.SCENARIOS.map((sc,i)=>{
+    const d=dc(sc.d);
+    const exp=scnExpanded[sc.id];
+    return`<div class="scnc">
+      <div class="scnh" onclick="toggleSCN('${sc.id}')">
+        <div class="scnd" style="background:${d.color}22;color:${d.color}">Domain ${sc.d}</div>
+        <div class="scnt">${esc(sc.title)}</div>
+        <div class="scnctx">${esc(sc.context)}</div>
+      </div>
+      <div class="scnsvc">${sc.services.map(s=>`<span class="scnsv">${esc(s)}</span>`).join('')}</div>
+      ${exp?`<div class="scnsol">
+        <div style="font-size:12px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Architecture Solution</div>
+        <div style="font-size:13px;line-height:1.7;margin-bottom:11px">${esc(sc.solution)}</div>
+        <div style="font-size:12px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px">Key Points</div>
+        ${sc.keyPoints.map(kp=>`<div class="scnkp"><div class="scnkpt">${esc(kp)}</div></div>`).join('')}
+      </div>`:''}
+    </div>`;
+  }).join('');
+}
+function toggleSCN(id){scnExpanded[id]=!scnExpanded[id];rSC();}
+
+/* ── INSTALL BANNER ────────────────────────────────────── */
+window.addEventListener('load',()=>{
+  const iOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  const standalone=window.navigator.standalone===true;
+  const dismissed=localStorage.getItem('ib');
+  if(iOS&&!standalone&&!dismissed)document.getElementById('ib').style.display='flex';
+});
+
+/* ── INIT ──────────────────────────────────────────────── */
+rHome();
+rStudy();
+</script>
+</body>
+</html>
